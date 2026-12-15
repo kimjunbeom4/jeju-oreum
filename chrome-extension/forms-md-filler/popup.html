@@ -28,6 +28,7 @@
     label.opt { display: block; margin: 12px 0 0; font-size: 13px; }
     button { width: 100%; margin-top: 12px; padding: 10px; border: 0; border-radius: 8px; background: #673ab7;
              color: #fff; font-size: 14px; cursor: pointer; }
+    button.alt { margin: 0 0 4px; padding: 6px; background: #f3effb; color: #5e35b1; font-size: 12px; }
     button:disabled { background: #bdbdbd; cursor: not-allowed; }
     #msg { margin-top: 10px; font-size: 13px; min-height: 18px; }
     #msg.err { color: #c5221f; }
@@ -41,6 +42,8 @@
     <span id="ver"></span>
   </header>
   <p class="sub">구글 폼 <b>편집 화면</b>을 연 상태에서 사용하세요.</p>
+
+  <button id="openWin" type="button" class="alt" style="display:none">파일 올리기가 안 되면: 별도 창으로 열기</button>
 
   <div class="step">① 엑셀 양식 내려받기</div>
   <div class="links">

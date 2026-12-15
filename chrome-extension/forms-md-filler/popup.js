@@ -14,6 +14,17 @@
     document.getElementById('ver').textContent = 'v' + chrome.runtime.getManifest().version;
   }
 
+  // 작은 팝업은 파일 선택창이 열리면 닫혀 버릴 수 있다. 별도 창으로 열면 닫히지 않는다.
+  var inWindow = /[?&]win=1/.test(location.search);
+  var openWin = document.getElementById('openWin');
+  if (!inWindow && chrome.windows) {
+    openWin.style.display = 'block';
+    openWin.addEventListener('click', function () {
+      chrome.windows.create({ url: chrome.runtime.getURL('popup.html?win=1'), type: 'popup', width: 420, height: 680 });
+      window.close();
+    });
+  }
+
   function setMsg(text, cls) { msg.textContent = text || ''; msg.className = cls || ''; }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -88,8 +99,17 @@
   goBtn.addEventListener('click', async function () {
     if (!spec) return;
     setMsg('');
-    var tabs = await chrome.tabs.query({ active: true, currentWindow: true });
-    var tab = tabs[0];
+    var tab;
+    if (inWindow) {
+      // 별도 창에서는 "현재 탭"이 이 창 자신이므로, 열려 있는 구글 폼 편집 탭을 찾는다.
+      var found = await chrome.tabs.query({ url: 'https://docs.google.com/forms/d/*/edit*' });
+      found.sort(function (a, b) { return (b.lastAccessed || 0) - (a.lastAccessed || 0); });
+      tab = found[0];
+      if (!tab) { setMsg('구글 폼 편집 화면(…/forms/d/…/edit)이 열려 있는 탭을 찾지 못했어요.', 'err'); return; }
+    } else {
+      var tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+      tab = tabs[0];
+    }
     if (!tab || !/^https:\/\/docs\.google\.com\/forms\/d\/[^/]+\/edit/.test(tab.url || '')) {
       setMsg('구글 폼 편집 화면(…/forms/d/…/edit)에서 열어 주세요.', 'err');
       return;
