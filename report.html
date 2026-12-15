@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 여행자 불편 사항 설문 리포트 (가상 응답 50개)</title>
+<style>
+  :root {
+    --sea: #0b6e83; --sea-light: #d8eef2;
+    --tang: #f28c1b; --tang-light: #fff1dd;
+    --canola: #f6c945; --grass: #5c8a4d;
+    --basalt: #2b2f33; --sand: #f4efe4; --paper: #fffdf8;
+    --line: #e4dccb; --muted: #6b6f72;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--sand); color: var(--basalt);
+         font: 16px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  header { background: var(--basalt); color: #fff; padding: 28px 20px 24px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+  header .wrap { padding: 0; }
+  header small { color: var(--canola); letter-spacing: .04em; }
+  h1 { margin: 4px 0 6px; font-size: 26px; line-height: 1.3; }
+  header p { margin: 0; color: #d6d6d6; font-size: 14px; }
+
+  .notice { background: var(--tang-light); border: 2px solid var(--tang); border-radius: 12px;
+            padding: 12px 16px; margin: 20px 0; font-size: 14px; }
+  .notice b { color: #a85a00; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0 8px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .card .num { font-size: 28px; font-weight: bold; color: var(--sea); line-height: 1.2; }
+  .card .lbl { font-size: 13px; color: var(--muted); }
+
+  h2 { font-size: 18px; margin: 32px 0 10px; }
+  h2 span { color: var(--muted); font-weight: normal; font-size: 14px; }
+
+  .q { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
+  .q h3 { margin: 0 0 2px; font-size: 16px; line-height: 1.45; }
+  .q h3 em { font-style: normal; color: var(--tang); margin-right: 6px; }
+  .q .meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 54px; align-items: center; gap: 4px 10px; margin: 8px 0; }
+  .row .name { grid-column: 1 / -1; font-size: 14px; }
+  .bar { height: 14px; background: var(--sea-light); border-radius: 7px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--sea); border-radius: 7px; }
+  .row.top .bar i { background: var(--tang); }
+  .row.top .name { font-weight: bold; }
+  .val { text-align: right; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .row.top .val { color: #a85a00; font-weight: bold; }
+
+  .insights { background: var(--sea-light); border-radius: 14px; padding: 14px 18px; }
+  .insights ul { margin: 6px 0 0; padding-left: 20px; }
+  .insights li { margin: 4px 0; font-size: 15px; }
+
+  .comments { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 8px 18px; }
+  .comments div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+  .comments div:last-child { border-bottom: 0; }
+  .comments b { color: var(--sea); white-space: nowrap; }
+
+  .dl { display: inline-block; margin: 8px 0 0; padding: 10px 16px; background: var(--sea); color: #fff;
+        border-radius: 10px; text-decoration: none; font-size: 14px; }
+  footer { margin: 32px 0 40px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 480px) { h1 { font-size: 22px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <small>제주 여행 앱 만들기 · 설문 리포트</small>
+    <h1>제주 여행자 불편 사항 설문 리포트</h1>
+    <p>구글 폼 응답 50개를 엑셀로 받아 집계한 결과입니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice">
+    <b>가상 응답 데이터입니다.</b>
+    이 리포트의 응답 50개는 파이프라인(구글 폼 → 자동 제출 → 엑셀 → 웹 리포트)을 시험하려고 프로그램이 난수로 만든 것입니다.
+    실제 여행자의 의견이 아니므로 아래 수치를 근거로 결정을 내리면 안 됩니다. 실제 응답을 받으면 같은 방식으로 다시 만들 수 있습니다.
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <h2>한눈에 보기 <span>가장 많이 나온 답</span></h2>
+  <div class="insights"><ul id="insights"></ul></div>
+
+  <h2>문항별 결과 <span>막대 옆 숫자는 응답 수(%) · 주황색이 가장 많이 나온 답</span></h2>
+  <div id="questions"></div>
+
+  <h2>자유 의견 <span>Q10 · 선택 문항</span></h2>
+  <div class="comments" id="comments"></div>
+
+  <h2>원본 엑셀</h2>
+  <p style="margin:0;font-size:14px;color:var(--muted)">응답 50줄(시간, Q1~Q10)이 들어 있습니다.</p>
+  <a class="dl" href="docs/설문응답_가상50.xlsx" download>설문응답_가상50.xlsx 내려받기</a>
+
+  <footer>
+    응답 시간: <span id="period"></span> · Q6·Q7은 최대 2개까지 고를 수 있어서 비율의 합이 100%를 넘습니다.
+  </footer>
+</main>
+
+<script>
+// 엑셀(docs/설문응답_가상50.xlsx)을 집계한 값입니다. 순서는 설문의 보기 순서와 같습니다.
+var DATA = {
+  n: 50,
+  period: '2026-12-15 16:35:35 ~ 16:36:06',
+  commentsBlank: 26,
+  questions: [
+    { no: 'Q1', title: '연령대를 선택해 주세요.', multi: false,
+      options: ['10대','20대','30대','40대','50대','60대 이상'], counts: [5,13,5,1,12,14] },
+    { no: 'Q2', title: '제주 여행은 어떤 형태였나요?', multi: false,
+      options: ['혼자','친구·연인과 둘이','가족 (아이 동반)','가족 (성인 위주)','친구·동호회 등 단체'], counts: [1,8,11,16,14] },
+    { no: 'Q3', title: '제주 여행에서 가장 불편했던 부분은 무엇인가요?', multi: false,
+      options: ['교통·이동 (대중교통, 렌터카, 주차 등)','숙소 (정보 부족, 예약, 가격 등)','식당·카페 (정보 부족, 대기, 가격 등)','관광지 정보 (운영 시간, 혼잡도, 입장 방법 등)','날씨 변화에 따른 일정 조정','언어·의사소통','기타'],
+      counts: [18,3,4,1,14,4,6] },
+    { no: 'Q4', title: '제주에서 주로 어떤 교통수단을 이용했나요?', multi: false,
+      options: ['렌터카','택시','버스 등 대중교통','자전거·전동 킥보드','투어 버스·단체 차량'], counts: [6,7,26,8,3] },
+    { no: 'Q5', title: '이동할 때 가장 불편했던 점은 무엇인가요?', multi: false,
+      options: ['버스 배차 간격이 길고 도착 시간을 알기 어려움','주차할 곳을 찾기 어려움','이동 시간을 예상하기 어려움','택시를 잡기 어려움','불편한 점이 없었음'],
+      counts: [4,3,15,22,6] },
+    { no: 'Q6', title: '여행 정보는 주로 어디에서 얻었나요?', multi: true,
+      options: ['포털·지도 앱 (네이버, 카카오맵, 구글맵 등)','SNS·유튜브','블로그·커뮤니티','여행 앱·예약 사이트','지인 추천','현지에서 직접 찾음'],
+      counts: [5,26,11,11,11,21] },
+    { no: 'Q7', title: '여행 정보를 찾을 때 겪은 어려움은 무엇인가요?', multi: true,
+      options: ['정보가 너무 많아 믿을 만한 것을 고르기 어려움','정보가 오래되어 실제와 다름','광고성 후기가 많음','위치·거리 정보가 부정확함','한 곳에서 한꺼번에 볼 수 없어 여러 앱을 오가야 함','특별히 어려운 점이 없었음'],
+      counts: [4,6,12,15,19,24] },
+    { no: 'Q8', title: '여행 중 일정이 바뀐 적이 있다면 가장 큰 이유는 무엇인가요?', multi: false,
+      options: ['비·바람 등 날씨','예상보다 긴 이동 시간','대기 시간·혼잡','휴무·운영 시간 확인 실패','예약 문제','일정이 바뀐 적 없음'],
+      counts: [3,6,18,4,5,14] },
+    { no: 'Q9', title: '아래 기능 중 여행 앱에 가장 있었으면 하는 것은 무엇인가요?', multi: false,
+      options: ['실시간 교통·버스 도착 정보','날씨에 맞춘 일정·장소 추천','관광지·식당 혼잡도와 운영 시간 확인','주차장 위치와 빈자리 정보','이동 경로를 짜 주는 일정 자동 추천','오름·올레길 등 도보 코스 안내'],
+      counts: [9,12,9,10,5,5] }
+  ],
+  comments: [
+    ['아이와 함께 가기 좋은 곳을 모아 보여 주세요.',5], ['비 오는 날 갈 만한 곳을 추천해 주세요.',4],
+    ['택시 호출이 너무 어려웠어요.',3], ['실시간 날씨에 맞춘 일정 변경이 되면 좋겠어요.',2],
+    ['오름 코스 난이도와 소요 시간을 알려 주세요.',2], ['식당 대기 시간 정보가 있으면 좋겠습니다.',2],
+    ['관광지 혼잡도를 미리 알고 싶어요.',2], ['주차장 빈자리 정보가 꼭 필요해요.',1],
+    ['렌터카 반납 장소 안내가 헷갈렸어요.',1], ['언어 지원이 더 필요해요.',1],
+    ['광고 후기 말고 믿을 만한 정보가 필요해요.',1]
+  ]
+};
+
+(function () {
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pct(c) { return Math.round(c / DATA.n * 100); }
+  function top(q) {
+    var m = Math.max.apply(null, q.counts);
+    return q.options.filter(function (o, i) { return q.counts[i] === m; }).map(function (o) { return o.replace(/\s*\(.*\)$/, ''); }).join(' / ');
+  }
+  function topCount(q) { return Math.max.apply(null, q.counts); }
+
+  var commented = DATA.n - DATA.commentsBlank;
+  document.getElementById('cards').innerHTML =
+    [[DATA.n + '명', '응답 수 (가상)'], [DATA.questions.length + 1 + '개', '문항 수'],
+     [commented + '명', 'Q10 자유 의견 작성'], [pct(commented) + '%', 'Q10 작성 비율']]
+    .map(function (c) { return '<div class="card"><div class="num">' + c[0] + '</div><div class="lbl">' + c[1] + '</div></div>'; }).join('');
+
+  var Q = {}; DATA.questions.forEach(function (q) { Q[q.no] = q; });
+  var items = ['Q3', 'Q5', 'Q4', 'Q6', 'Q7', 'Q8', 'Q9'].map(function (no) {
+    var q = Q[no];
+    return '<li><b>' + no + '</b> ' + esc(q.title.replace(/\?$|\.$/, '')) + ' → <b>' + esc(top(q)) + '</b> (' + topCount(q) + '명, ' + pct(topCount(q)) + '%)</li>';
+  });
+  document.getElementById('insights').innerHTML = items.join('');
+
+  document.getElementById('questions').innerHTML = DATA.questions.map(function (q) {
+    var m = topCount(q);
+    var rows = q.options.map(function (o, i) { return { o: o, c: q.counts[i], i: i }; });
+    var html = rows.map(function (r) {
+      var w = Math.round(r.c / m * 100);
+      return '<div class="row' + (r.c === m ? ' top' : '') + '"><div class="name">' + esc(r.o) + '</div>' +
+             '<div class="bar"><i style="width:' + w + '%"></i></div><div class="val">' + r.c + ' (' + pct(r.c) + '%)</div></div>';
+    }).join('');
+    return '<section class="q"><h3><em>' + q.no + '</em>' + esc(q.title) + '</h3>' +
+           '<div class="meta">' + (q.multi ? '복수 선택(최대 2개) · ' : '하나만 선택 · ') + '총 ' + DATA.n + '명 응답</div>' + html + '</section>';
+  }).join('');
+
+  document.getElementById('comments').innerHTML = DATA.comments.map(function (c) {
+    return '<div><span>' + esc(c[0]) + '</span><b>' + c[1] + '명</b></div>';
+  }).join('') + '<div><span style="color:var(--muted)">작성하지 않음</span><b style="color:var(--muted)">' + DATA.commentsBlank + '명</b></div>';
+
+  document.getElementById('period').textContent = DATA.period;
+})();
+</script>
+</body>
+</html>
