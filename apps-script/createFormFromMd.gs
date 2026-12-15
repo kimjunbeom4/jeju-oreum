@@ -21,6 +21,7 @@
 
 var MD_FILE_NAME = '설문지.md';   // 드라이브에 올린 파일 이름
 var FILE_ID = '';                // 이름이 겹칠 때만: 파일 주소의 /d/ 뒤 긴 문자열
+var MD_TEXT = '';                // 드라이브 대신 마크다운 내용을 여기에 직접 넣어도 된다 (넣으면 파일은 읽지 않음)
 
 function createFormFromMd() {
   var md = readMarkdown_();
@@ -58,6 +59,7 @@ function createFormFromMd() {
 
 /** 파일 내용을 읽기만 한다. 파일을 고치거나 지우지 않는다. */
 function readMarkdown_() {
+  if (MD_TEXT) return MD_TEXT;
   var file;
   if (FILE_ID) {
     file = DriveApp.getFileById(FILE_ID);
