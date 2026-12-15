@@ -1,0 +1,79 @@
+{
+  "title": "설문대할망이 들려주는 제주 오름 이야기",
+  "intro": "아이고, 어서 와보라. 이 할망이 치마폭에 흙을 퍼 날라 제주를 빚을 때 흘린 흙이 오름이 되었주. 제주에 오름이 360여 개나 되는디, 그중 여섯 곳만 골라 들려주켜. 잘 들어보라게.",
+  "outro": "자, 오름 이야기는 여기까지라. 몸 조심히 잘 다녀오라이.",
+  "oreums": [
+    {
+      "id": 1,
+      "name": "성산일출봉",
+      "location": "제주 서귀포시 성산읍 성산리, 바닷가에 우뚝 서 이서.",
+      "elevation_m": 180,
+      "relative_height_m": null,
+      "walking_time": "꼭대기까지 편도로 20~30분이면 충분허주.",
+      "best_seasons": ["봄", "일출은 사계절 모두"],
+      "best_season_note": "봄에 유채꽃 노랗게 피면 기가 막히주. 해 뜨는 건 사계절 다 좋고.",
+      "story": "이 할망이 바늘귀에 실 꿸 때, 이 봉우리를 등잔 받침으로 썼다 안 햄시냐.",
+      "visit_tip": null
+    },
+    {
+      "id": 2,
+      "name": "새별오름",
+      "location": "제주 제주시 한림읍 금악리에 이서.",
+      "elevation_m": 520,
+      "relative_height_m": 119,
+      "walking_time": "갔다 오는 데 40분에서 1시간쯤 걸리주.",
+      "best_seasons": ["가을", "이른 봄"],
+      "best_season_note": "가을엔 억새가 출렁이고, 이른 봄엔 정월대보름 들불축제가 열리주.",
+      "story": "저녁 하늘에 외로이 뜬 샛별 닮았다 해서 새별이라 불렀다고들 허여.",
+      "visit_tip": null
+    },
+    {
+      "id": 3,
+      "name": "다랑쉬오름",
+      "location": "제주 제주시 구좌읍 세화리에 이서.",
+      "elevation_m": 382,
+      "relative_height_m": 227,
+      "walking_time": "꼭대기까지 편도로 20~30분이면 되주.",
+      "best_seasons": ["가을"],
+      "best_season_note": "가을 억새와 능선이 제일 곱주.",
+      "story": "분화구가 달처럼 동글동글 곱다 해서 '달랑쉬'라 허던 게 다랑쉬가 되었다 햄주.",
+      "visit_tip": null
+    },
+    {
+      "id": 4,
+      "name": "용눈이오름",
+      "location": "제주 제주시 구좌읍 종달리에 이서.",
+      "elevation_m": 248,
+      "relative_height_m": 88,
+      "walking_time": "갔다 오는 데 30~40분이면 되주.",
+      "best_seasons": ["가을", "봄", "초여름"],
+      "best_season_note": "가을엔 억새, 봄부터 초여름까지는 푸른 능선이 좋주.",
+      "story": "용이 누워 있는 모습을 닮았다 해서 용눈이라 불렀다 허여.",
+      "visit_tip": "능선이 완만해서 가볍게 걷기 좋주만, 바람이 세니 겉옷 챙기라. 풀이 상허지 않게 정해진 길로만 걷고, 쓰레기는 도로 가져가야 허여."
+    },
+    {
+      "id": 5,
+      "name": "따라비오름",
+      "location": "제주 서귀포시 표선면 가시리에 이서.",
+      "elevation_m": 342,
+      "relative_height_m": 107,
+      "walking_time": "능선 한 바퀴 도는 데 1시간쯤 걸리주.",
+      "best_seasons": ["가을"],
+      "best_season_note": "가을 억새가 일품이라.",
+      "story": "'땅의 할아버지'란 말에서 이름이 나왔다는 얘기가 전해져 오주.",
+      "visit_tip": null
+    },
+    {
+      "id": 6,
+      "name": "아부오름",
+      "location": "제주 제주시 구좌읍 송당리에 이서.",
+      "elevation_m": 301,
+      "relative_height_m": 51,
+      "walking_time": "분화구 둘레 한 바퀴 도는 데 20~30분쯤 걸리주.",
+      "best_seasons": ["가을", "사계절"],
+      "best_season_note": "가을 억새가 좋고, 사계절 내내 가볍게 걷기 좋주.",
+      "story": "모양이 어른이 앉아 계신 모습 닮았다 해서 '아부'라 불렀다는 얘기가 이서.",
+      "visit_tip": null
+    }
+  ]
+}
