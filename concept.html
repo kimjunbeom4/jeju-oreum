@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘, 제주 · 콘셉트 보드</title>
+<style>
+  :root { --sea:#0b6e83; --tang:#f28c1b; --grass:#5c8a4d; --basalt:#2b2f33; --sand:#f4efe4; --paper:#fffdf8; --line:#e4dccb; --muted:#6b6f72; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--sand); color:var(--basalt); font:15px/1.55 "Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+  .wrap { max-width:1240px; margin:0 auto; padding:18px 18px 28px; }
+  .top { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px 24px; margin-bottom:14px; }
+  .top h1 { margin:0; font-size:30px; line-height:1.1; }
+  .top h1 small { display:block; font-size:12.5px; font-weight:normal; color:var(--muted); letter-spacing:.04em; margin-bottom:4px; }
+  .top p { margin:0; font-size:15px; max-width:520px; }
+  .kw { display:flex; gap:8px; }
+  .kw i { font-style:normal; font-weight:bold; font-size:13px; padding:4px 14px; border-radius:999px; color:#fff; }
+  .board { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:14px; }
+  @media (max-width:980px) { .board { grid-template-columns:1fr; } }
+  .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:16px 18px; }
+  .panel h2 { margin:0 0 10px; font-size:13px; letter-spacing:.06em; color:var(--muted); }
+  .panel h2 b { color:var(--tang); }
+
+  /* 색 */
+  .swatches { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .sw { border-radius:14px; padding:44px 12px 10px; color:#fff; }
+  .sw b { display:block; font-size:16px; }
+  .sw span { font-size:12px; opacity:.95; display:block; }
+  .sw code { font-size:12px; }
+  .bg-note { margin-top:10px; padding:9px 12px; border-radius:10px; background:var(--sand); font-size:12.5px; display:flex; gap:8px; align-items:center; }
+  .bg-note i { width:18px; height:18px; border-radius:5px; background:var(--sand); border:1px solid #c9bfa6; display:inline-block; flex:0 0 18px; }
+
+  /* 버튼 */
+  .btns { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+  .btn { border:0; border-radius:14px; padding:13px 16px; font:bold 15px "Malgun Gothic",sans-serif; cursor:pointer; text-align:center; }
+  .btn.primary { background:var(--sea); color:#fff; }
+  .btn.accent { background:var(--tang); color:#fff; }
+  .btn.ghost { background:#fff; color:var(--basalt); border:2px solid var(--basalt); }
+  .btn.dis { background:#e7e1d1; color:#9a9588; cursor:not-allowed; }
+  .btnrow { display:flex; gap:8px; }
+  .btnrow .btn { flex:1; }
+  .chips { display:flex; gap:6px; margin-top:2px; }
+  .chip { font-size:12.5px; padding:4px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); }
+  .chip.on { background:var(--tang); border-color:var(--tang); color:#fff; font-weight:bold; }
+  .lbl { font-size:12px; color:var(--muted); margin:8px 0 3px; }
+
+  /* 카드 */
+  .phone { background:#fff; border:1px solid var(--line); border-radius:20px; padding:12px; display:flex; flex-direction:column; gap:10px; }
+  .card { border-radius:14px; padding:12px 14px; border:1px solid var(--line); background:var(--paper); }
+  .card h3 { margin:0; font-size:15px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .card p { margin:3px 0 0; font-size:13px; color:#4a4d50; }
+  .card.rain { background:var(--sea); border-color:var(--sea); color:#fff; }
+  .card.rain p { color:#e6f4f7; }
+  .badge { font-size:12px; font-weight:bold; padding:2px 10px; border-radius:999px; color:#fff; white-space:nowrap; }
+  .b-calm { background:var(--grass); } .b-mid { background:#fff; color:var(--basalt); border:1.5px solid var(--basalt); } .b-busy { background:var(--tang); }
+  .meta { font-size:12px; color:var(--muted); margin-top:6px; display:flex; justify-content:space-between; gap:8px; }
+  .bar { display:flex; align-items:flex-end; gap:3px; height:34px; margin-top:8px; }
+  .bar i { flex:1; border-radius:3px 3px 0 0; }
+  .card.warn { border:2px solid var(--tang); background:#fff7ea; }
+  .card.warn h3 { color:#9a4f00; }
+  .trust { display:inline-block; font-size:11.5px; background:#eef2ee; color:#3d6b32; border-radius:6px; padding:1px 7px; }
+
+  /* 안내 문구 */
+  .say { display:flex; flex-direction:column; gap:9px; }
+  .row { display:flex; gap:9px; align-items:flex-start; }
+  .av { width:36px; height:36px; flex:0 0 36px; border-radius:50%; background:var(--tang); display:flex; align-items:center; justify-content:center; font-size:19px; }
+  .bubble { background:#fff; border:1px solid var(--line); border-radius:4px 14px 14px 14px; padding:7px 12px; font-size:13.5px; }
+  .bubble small { display:block; color:var(--muted); font-size:11.5px; }
+  .dont { margin-top:12px; border-top:1px dashed #cfc6b0; padding-top:10px; font-size:13px; }
+  .dont b { color:#a33a1c; }
+  .dont s { color:#a33a1c; text-decoration-thickness:1.5px; }
+  .dont li { margin:3px 0; }
+  .dont ul { margin:6px 0 0; padding-left:18px; }
+  footer { font-size:12px; color:var(--muted); margin-top:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <h1><small>제주 여행 도우미 · 콘셉트 보드</small>오늘, 제주</h1>
+    <p>비 오고 붐벼도 오늘 일정이 막히지 않게, 솔직한 정보로 하루를 정해 주는 도우미.</p>
+    <div class="kw"><i style="background:var(--sea)">담백한</i><i style="background:var(--tang)">솔직한</i><i style="background:var(--grass)">한눈에</i></div>
+  </div>
+
+  <div class="board">
+
+    <!-- 1 색과 버튼 -->
+    <section class="panel">
+      <h2><b>1</b> · 색과 버튼</h2>
+      <div class="swatches">
+        <div class="sw" style="background:var(--sea)"><b>바다</b><code>#0b6e83</code><span>주요 버튼 · 중요한 카드</span></div>
+        <div class="sw" style="background:var(--tang)"><b>감귤</b><code>#f28c1b</code><span>선택 · 강조 · 붐빔</span></div>
+        <div class="sw" style="background:var(--grass)"><b>초록</b><code>#5c8a4d</code><span>한산 · 완료</span></div>
+        <div class="sw" style="background:var(--basalt)"><b>현무암</b><code>#2b2f33</code><span>글자 · 탭바 · 테두리</span></div>
+      </div>
+      <div class="bg-note"><i></i>바탕은 모래색 <code>#f4efe4</code>. 색은 쓸 곳에만 씁니다.</div>
+
+      <div class="btns">
+        <div class="lbl">상황 칩</div>
+        <div class="chips"><span class="chip on">출발 전</span><span class="chip">이동 중</span><span class="chip">도착 후</span></div>
+        <div class="lbl">버튼</div>
+        <button class="btn primary">일정에 담기</button>
+        <button class="btn accent">오늘 일정 확정</button>
+        <div class="btnrow"><button class="btn ghost">원래대로</button><button class="btn dis">담기 완료</button></div>
+      </div>
+    </section>
+
+    <!-- 2 카드 -->
+    <section class="panel">
+      <h2><b>2</b> · 카드 (휴대폰 화면)</h2>
+      <div class="phone">
+        <div class="card rain">
+          <h3>오후 2시부터 비가 와요</h3>
+          <p>어제 담은 일정 중 야외 2곳이 걸려요.</p>
+          <div style="margin-top:9px"><span class="badge" style="background:#fff;color:var(--sea)">실내 장소 5곳 보기</span></div>
+        </div>
+
+        <div class="card">
+          <h3>월정리 해변 카페 <span class="badge b-busy">붐빔</span></h3>
+          <p>보통 이 시간엔 대기 40분 안팎이에요.</p>
+          <div class="bar" aria-label="시간대별 혼잡">
+            <i style="height:25%;background:var(--grass)"></i><i style="height:35%;background:var(--grass)"></i>
+            <i style="height:60%;background:#c9c3b3"></i><i style="height:95%;background:var(--tang)"></i>
+            <i style="height:100%;background:var(--tang)"></i><i style="height:70%;background:#c9c3b3"></i>
+            <i style="height:40%;background:var(--grass)"></i><i style="height:30%;background:var(--grass)"></i>
+          </div>
+          <div class="meta"><span>2시 30분 이후가 한산한 편</span><span class="trust">10분 전 제보</span></div>
+        </div>
+
+        <div class="card">
+          <h3>제주 현무암 미술관 <span class="badge b-calm">한산</span></h3>
+          <p>실내 · 걸어서 5분 · 대기 없음</p>
+          <div class="meta"><span>마지막 확인 3일 전</span><span style="color:#a33a1c">광고·오류 신고</span></div>
+        </div>
+
+        <div class="card warn">
+          <h3>이 정보는 3주 전 확인이에요</h3>
+          <p>운영 시간이 달라졌을 수 있어요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 안내 문구 -->
+    <section class="panel">
+      <h2><b>3</b> · 안내 문구 (귤이, 해요체 짧게)</h2>
+      <div class="say">
+        <div class="row"><div class="av">🍊</div><div class="bubble"><small>비 예보</small>오후 2시부터 비가 와요. 어제 담은 일정 중 야외 2곳이 걸려요.</div></div>
+        <div class="row"><div class="av">🍊</div><div class="bubble"><small>혼잡도</small>보통 이 시간엔 붐벼요. 2시 30분 이후가 한산한 편이에요.</div></div>
+        <div class="row"><div class="av">🍊</div><div class="bubble"><small>이용자 제보</small>10분 전 제보로는 대기 40분이래요.</div></div>
+        <div class="row"><div class="av">🍊</div><div class="bubble"><small>데이터 없음</small>여기는 아직 정보가 적어요. 다녀오시면 알려 주세요.</div></div>
+        <div class="row"><div class="av">🍊</div><div class="bubble"><small>일정 확정</small>오늘 일정 정했어요.</div></div>
+      </div>
+      <div class="dont">
+        <b>이렇게는 쓰지 않아요</b>
+        <ul>
+          <li><s>"지금 한산해요!"</s> → 통계와 제보이므로 "보통 이 시간엔"</li>
+          <li><s>"인생 맛집, 꼭 가야 할 핫플!"</s> → 광고처럼 읽힘</li>
+          <li><s>"서두르세요! 놓치면 후회해요"</s> → 재촉하지 않기</li>
+          <li><s>"아쉽게도 비가…"</s> → "비가 와요 → 이렇게 해요"</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <footer>근거: docs/콘셉트.md · 가상 응답에 근거한 제안이며 사용자 테스트 전입니다. 화면 속 장소·시간·숫자는 예시입니다.</footer>
+</div>
+</body>
+</html>
