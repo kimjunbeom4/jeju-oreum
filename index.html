@@ -85,7 +85,7 @@
   .leg:before, .leg:after { content:"·"; margin:0 8px; }
   .sum { font-size:14px; }
   .done { background:#eef6ea; border-color:#b8d3ac; display:flex; gap:12px; align-items:center; }
-  .done .gy { flex:0 0 54px; }
+  .done .gy { flex:0 0 54px; width:54px; height:auto; }
 
   /* 지도 */
   .map { background:#dcebef; border-radius:16px; padding:6px; margin-top:10px; border:1px solid var(--line); }
@@ -101,6 +101,12 @@
   .slot.on { border:2px solid var(--sea); background:var(--sea); color:#fff; font-weight:bold; }
   .slot.busy { border:2px solid #e7e1d1; background:#e7e1d1; color:#9a9588; cursor:default; }
   .opt { display:block; width:100%; text-align:left; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#fff; margin-top:8px; font-size:14.5px; }
+  .warn.ok { background:#e9f3e5; color:#2f5a25; }
+  .slot small { display:block; font-size:10.5px; opacity:.8; line-height:1.2; }
+  .slot.rain:not(.on):not(.busy) { background:#e6f2f5; border-color:#7fb6c4; }
+  .banner { margin-top:10px; padding:9px 12px; border-radius:12px; background:#e6f2f5; color:#0b4f5f; font-size:13.5px; }
+  .prev { background:#eef6f8; border-color:#7fb6c4; }
+  .prev ul { margin:6px 0 0; padding-left:18px; font-size:13.5px; }
   @keyframes fade { from{opacity:0} } @keyframes up { from{transform:translateY(30px);opacity:.4} }
 
   #toast { position:absolute; left:16px; right:16px; bottom:84px; background:var(--basalt); color:#fff; border-radius:12px; padding:11px 14px; font-size:14px; z-index:30; opacity:0; transform:translateY(10px); transition:.2s; pointer-events:none; }
@@ -263,7 +269,8 @@ const driveMin = (a, b) => Math.round(km(a, b) * 1.3 / 5) * 5;
 /* ---------- 상태 ---------- */
 const S = {
   route: 'today', situ: 'before', filter: 'all', sort: 'calm', view: 'list', pin: null,
-  plan: [{ id: 2, t: 13*60 + 30 }, { id: 3, t: 15*60 }], orig: null, confirmed: false, sheet: null
+  plan: [{ id: 2, t: 13*60 + 30 }, { id: 3, t: 15*60 }], orig: null, confirmed: false, sheet: null,
+  replace: null, preview: null, tidyNote: ''   // replace: 대신할 일정의 장소 id / preview: 동선 정리 미리보기
 };
 const sorted = () => [...S.plan].sort((a, b) => a.t - b.t);
 const endOf = it => it.t + byId(it.id).walk.block;
@@ -311,13 +318,14 @@ function vToday() {
 }
 
 function oCard(o, withAdd = true) {
-  const l = lvl(crowd(o.id, 10)); const has = inPlan(o.id);
+  const l = lvl(crowd(o.id, 10)); const pi = S.plan.find(i => i.id === o.id); const has = !!pi;
+  const hasLabel = has ? (rained(pi) ? '담음 · 비에 걸려요' : '담음') : '담기';
   return `<div class="card ocard" data-a="open" data-id="${o.id}" role="button" tabindex="0">
     <div class="top"><b>${o.name}</b><span class="badge b${l}">${LV[l]}</span></div>
     <p>${o.place}</p>
     <div class="meta"><span>${o.walk.label}</span><span>해발 ${o.elevation_m}m</span></div>
     <p style="margin-top:6px">${crowdLine(o.id, 10)}</p>
-    ${withAdd ? `<div class="act"><button class="btn small ${has ? 'dis' : 'primary'}" data-a="${has ? 'noop' : 'add'}" data-id="${o.id}">${has ? '담음' : '담기'}</button>
+    ${withAdd ? `<div class="act"><button class="btn small ${has ? 'dis' : 'primary'}" data-a="${has ? 'noop' : 'add'}" data-id="${o.id}">${hasLabel}</button>
     <span class="tag ex">마지막 확인 3일 전 (예시)</span></div>` : ''}
   </div>`;
 }
@@ -326,13 +334,16 @@ function vExplore() {
   let list = [...O];
   if (S.filter === 's') list = list.filter(o => o.walk.max <= 40);
   if (S.filter === 'l') list = list.filter(o => o.walk.max > 40);
-  list.sort((a, b) => S.sort === 'calm' ? crowd(a.id, 10) - crowd(b.id, 10) : a.walk.max - b.walk.max);
+  const rep = S.replace ? byId(S.replace) : null;
+  if (rep) list = list.filter(o => !inPlan(o.id));          // 대체할 곳을 고를 땐 이미 담은 곳은 숨김
+  list.sort((a, b) => (inPlan(a.id) - inPlan(b.id)) || (S.sort === 'calm' ? crowd(a.id, 10) - crowd(b.id, 10) : a.walk.max - b.walk.max));
   const chips = (arr, key, cur) => arr.map(([k, t]) => `<button class="chip ${cur===k?'on':''}" data-a="${key}" data-v="${k}">${t}</button>`).join('');
   let body;
   if (!list.length) body = `<div class="card done" style="background:#fff;border-color:var(--line)"><svg class="g gy" viewBox="0 -8 100 108"><use href="#g-unknown"/></svg><div><h3>이 조건엔 오름이 없어요</h3><p>필터를 풀어 보세요.</p><button class="btn small primary" style="margin-top:8px" data-a="filter" data-v="all">필터 풀기</button></div></div>`;
   else if (S.view === 'map') body = vMap(list);
   else body = list.map(o => oCard(o)).join('');
-  return `<div class="head"><div><h1>비 오기 전,<br>짧게 걷는 오름</h1><div class="sub">오후 2시부터 비 · 제주 전체 · 오름 ${list.length}곳</div></div></div>
+  return `<div class="head"><div><h1>${rep ? '대신할 곳 고르기' : '비 오기 전,<br>짧게 걷는 오름'}</h1><div class="sub">${rep ? `${rep.name}은 오후 2시부터 비에 걸려요` : '오후 2시부터 비'} · 오름 ${list.length}곳</div></div></div>
+    ${rep ? `<div class="banner">고른 곳은 ${rep.name} 자리에 들어가요. <button class="link" data-a="cancelReplace">그만두기</button></div>` : ''}
     <div class="chips">${chips([['list','목록'],['map','지도']], 'view', S.view)}</div>
     <div class="chips">${chips([['calm','한산한 순'],['short','걷는 시간 짧은 순']], 'sort', S.sort)}</div>
     <div class="chips">${chips([['all','전체'],['s','40분 안쪽'],['l','40분 넘게']], 'filter', S.filter)}</div>
@@ -384,44 +395,62 @@ function vPlan() {
       ${r ? '<div class="warn">오후 2시부터 비가 와요.</div>' : ''}
       ${l === 2 ? `<div class="warn">이 시간엔 보통 붐벼요.</div>` : ''}
       <div class="act" style="display:flex;gap:8px;margin-top:10px">
-        ${r ? '<button class="btn small ghost" data-a="rainList">대체 장소 찾기</button>' : ''}
+        ${r ? `<button class="btn small ghost" data-a="replace" data-id="${o.id}">대체 장소 찾기</button>` : ''}
         <button class="btn small ghost" data-a="remove" data-id="${o.id}">빼기</button></div></div>`;
   });
   const empty = `<div class="card done" style="background:#fff;border-color:var(--line)"><svg class="g gy" viewBox="0 -8 100 108"><use href="#g-unknown"/></svg>
     <div><h3>아직 담은 곳이 없어요</h3><p>[탐색]에서 마음에 드는 곳을 담아 보세요.</p><button class="btn small primary" style="margin-top:8px" data-a="go" data-to="explore">장소 찾아보기</button></div></div>`;
-  const doneCard = S.confirmed ? `<div class="card done"><svg class="g gy" viewBox="0 -8 100 108"><use href="#g-calm"/></svg><div><h3>오늘 일정 정했어요.</h3><p>비 예보가 바뀌면 알려 드릴까요?</p>
+  const pv = S.preview ? (() => { const old = Object.fromEntries(S.preview.from.map(x => [x.id, x.t]));
+    const ch = S.preview.to.filter(x => old[x.id] !== x.t).map(x => `<li>${byId(x.id).name} ${hh(old[x.id])} → ${hh(x.t)}</li>`).join('');
+    return `<div class="card prev"><h3>이렇게 바꿀까요?</h3><p>${S.preview.note}</p>${ch ? `<ul>${ch}</ul><p style="margin-top:6px">고른 시간이 바뀌는 곳이에요.</p>` : ''}
+      <div class="act" style="display:flex;gap:8px;margin-top:10px"><button class="btn small primary" data-a="applyTidy">바꾸기</button><button class="btn small ghost" data-a="cancelTidy">그대로 두기</button></div></div>`; })() : '';
+  const doneCard = S.confirmed ? `<div class="card done"><svg class="g gy" viewBox="0 -8 100 108"><use href="#g-calm"/></svg><div><h3>오늘 일정 정했어요.</h3><p>${rainN ? `비에 걸리는 곳이 ${rainN}곳 남아 있어요. ` : ''}비 예보가 바뀌면 알려 드릴까요?</p>
     <div class="act" style="display:flex;gap:8px;margin-top:8px"><button class="btn small primary" data-a="notif" data-v="y">알려 주세요</button><button class="btn small ghost" data-a="notif" data-v="n">괜찮아요</button></div></div></div>` : '';
   return `<div class="head"><div><h1>둘째 날 일정</h1><div class="sub">총 이동 ${dur(legs())} (예시)${p.length ? ` · ${rainN ? `야외 ${rainN}곳이 비에 걸려요` : '비에 걸리는 곳이 없어요'}` : ''}</div></div></div>
-    ${p.length ? `<div class="row"><button class="btn small primary" data-a="tidy" ${p.length < 2 ? 'disabled' : ''}>동선 정리</button>${S.orig ? '<button class="btn small ghost" data-a="undo">원래대로</button>' : ''}</div>
-    <div class="sub" style="margin-top:6px">${S.tidyNote || '카드를 눌러 장소를 보고, 필요 없으면 빼요.'}</div>` : ''}
-    ${p.length ? cards : empty}
     ${doneCard}
+    ${p.length ? `<div class="row"><button class="btn small primary" data-a="tidy" ${p.length < 2 ? 'disabled' : ''}>동선 정리</button>${S.orig ? '<button class="btn small ghost" data-a="undo">원래대로</button>' : ''}<button class="btn small ghost" data-a="go" data-to="explore">장소 더 담기</button></div>
+    <div class="sub" style="margin-top:6px">${S.tidyNote || '카드를 눌러 장소를 보고, 필요 없으면 빼요.'}</div>` : ''}
+    ${pv}
+    ${p.length ? cards : empty}
     ${p.length ? `<div class="cta"><button class="btn ${S.confirmed ? 'ghost' : 'accent'}" data-a="${S.confirmed ? 'edit' : 'confirm'}">${S.confirmed ? '다시 고치기' : '오늘 일정 정하기'}</button></div>` : ''}`;
 }
 
 /* ---------- 시트 ---------- */
 function slotsFor(id) {
-  const o = byId(id); const out = [];
+  const o = byId(id); const out = []; const others = S.plan.filter(it => it.id !== S.replace);
   for (let t = 9*60; t <= 16*60 + 30; t += 30) {
     const e = t + o.walk.block;
-    const busy = S.plan.some(it => t < endOf(it) && e > it.t);
-    out.push({ t, busy });
+    const busy = others.some(it => t < endOf(it) && e > it.t);
+    out.push({ t, busy, rain: e > RAIN });
   }
   return out;
 }
 function sheetAdd() {
   const sh = S.sheet; const o = byId(sh.id); const slots = slotsFor(o.id);
-  if (sh.t == null) { const f = slots.find(s => !s.busy); sh.t = f ? f.t : null; }
+  const h = t => Math.floor(t / 60);
+  if (sh.t == null) {   // 기본값: 비에 안 걸리고, 덜 붐비고, 이른 시간
+    const f = slots.filter(s => !s.busy).sort((a, b) => (a.rain - b.rain) || (lvl(crowd(o.id, h(a.t))) - lvl(crowd(o.id, h(b.t)))) || (a.t - b.t))[0];
+    sh.t = f ? f.t : null;
+  }
   const end = sh.t != null ? sh.t + o.walk.block : null;
   const rainy = end != null && end > RAIN;
-  const l = sh.t != null ? lvl(crowd(o.id, Math.floor(sh.t / 60))) : 0;
+  const l = sh.t != null ? lvl(crowd(o.id, h(sh.t))) : 0;
+  const others = S.plan.filter(it => it.id !== S.replace);
+  const msg = rainy ? '오후 2시부터 비가 와요. 2시 전에 끝나는 시간이 좋아요.' : crowdLine(o.id, h(sh.t));
   return `<div class="scrim" data-a="closeSheet"><div class="sheet" data-a="stay">
-    <h2>오늘 몇 시에 넣을까요?</h2><div class="sub">${o.name} · ${o.walk.label}</div>
-    <div class="slots">${slots.map(s => `<button class="slot ${s.busy ? 'busy' : ''} ${s.t === sh.t ? 'on' : ''}" data-a="${s.busy ? 'noop' : 'slot'}" data-t="${s.t}">${hh(s.t).replace('오전 ', '').replace('오후 ', '')}</button>`).join('')}</div>
-    <div class="sub">빈 시간은 점선으로 보여요</div>
-    ${sh.t != null ? `<div class="warn">${rainy ? '오후 2시부터 비가 와요. 2시 전에 끝나는 시간이 좋아요.' : crowdLine(o.id, Math.floor(sh.t / 60))}${rainy && l === 2 ? '' : ''}</div>` : '<div class="warn">오늘은 빈 시간이 없어요.</div>'}
+    <h2>오늘 몇 시에 넣을까요?</h2><div class="sub">${o.name} · ${o.walk.label}${S.replace ? ` · ${byId(S.replace).name} 대신` : ''}</div>
+    <div class="slots">${slots.map(s => `<button class="slot ${s.busy ? 'busy' : ''} ${s.rain ? 'rain' : ''} ${s.t === sh.t ? 'on' : ''}" data-a="${s.busy ? 'noop' : 'slot'}" data-t="${s.t}"><small>${s.t < 720 ? '오전' : '오후'}${s.rain ? ' · 비' : ''}</small>${hh(s.t).split(' ')[1]}</button>`).join('')}</div>
+    <div class="sub">점선은 빈 시간, 파란 칸은 비 오는 시간이에요.${others.length ? `<br>회색은 이미 일정이 있어요: ${others.sort((a, b) => a.t - b.t).map(it => `${byId(it.id).name} ${hh(it.t)}`).join(', ')}` : ''}</div>
+    ${sh.t != null ? `<div class="warn ${rainy || l === 2 ? '' : 'ok'}">${msg}</div>` : '<div class="warn">오늘은 빈 시간이 없어요.</div>'}
     <div class="row" style="margin-top:14px"><button class="btn ghost" data-a="closeSheet">취소</button><button class="btn primary ${sh.t == null ? 'dis' : ''}" data-a="${sh.t == null ? 'noop' : 'doAdd'}">담기</button></div>
   </div></div>`;
+}
+function sheetConfirmRain() {
+  const bad = sorted().filter(rained).map(it => byId(it.id).name).join(', ');
+  return `<div class="scrim" data-a="closeSheet"><div class="sheet" data-a="stay"><h2>비에 걸리는 곳이 남아 있어요</h2>
+    <div class="sub">${bad} · 오후 2시부터 비가 와요</div>
+    <p style="margin:10px 0 0;font-size:14px">그대로 정할까요? 정한 뒤에도 고칠 수 있어요.</p>
+    <div class="row" style="margin-top:14px"><button class="btn ghost" data-a="closeSheet">고치러 가기</button><button class="btn primary" data-a="confirmAnyway">그대로 정하기</button></div></div></div>`;
 }
 function sheetReport() {
   const o = byId(S.sheet.id);
@@ -441,7 +470,7 @@ function render() {
   v.innerHTML = html;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   const sh = S.sheet;
-  $('#sheetRoot').innerHTML = !sh ? '' : sh.type === 'add' ? sheetAdd() : sheetReport();
+  $('#sheetRoot').innerHTML = !sh ? '' : sh.type === 'add' ? sheetAdd() : sh.type === 'confirmRain' ? sheetConfirmRain() : sheetReport();
 }
 function go(r) { if (location.hash.slice(1) === r) { S.route = r; render(); } else location.hash = r; }
 function route() { const h = location.hash.slice(1) || 'today'; S.route = h; S.sheet = null; render(); $('#view').scrollTop = 0; }
@@ -450,7 +479,7 @@ window.addEventListener('hashchange', route);
 let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200); }
 
 function tidy() {
-  const p = sorted(); S.orig = p.map(x => ({ ...x }));
+  const p = sorted();   // 바로 바꾸지 않고, 미리보기(S.preview)만 만든다
   const slots = p.map(x => x.t);
   const score = arr => { const pl = arr.map((x, i) => ({ id: x.id, t: slots[i] }));
     let trav = 0; for (let i = 1; i < pl.length; i++) trav += driveMin(pl[i-1].id, pl[i].id);
@@ -459,13 +488,13 @@ function tidy() {
   const base = score(p);
   const best = perms(p).map(score).sort((a, b) => (a.rain - b.rain) || (a.trav - b.trav))[0];
   const better = best.rain < base.rain || (best.rain === base.rain && best.trav < base.trav);
-  if (!better) { S.orig = null; S.tidyNote = '지금 순서가 이미 가장 좋아요.'; return; }
-  S.plan = best.pl;
+  if (!better) { S.preview = null; S.tidyNote = '지금 순서가 이미 가장 좋아요.'; return; }
   const parts = [];
   if (best.trav < base.trav) parts.push(`이동이 덜 들도록 순서를 바꿨어요. (−${base.trav - best.trav}분)`);
   else parts.push('순서를 바꿨어요.');
   if (best.rain < base.rain) parts.push(`비에 걸리는 곳이 ${base.rain}곳에서 ${best.rain}곳으로 줄었어요.`);
-  S.tidyNote = parts.join(' ');
+  S.preview = { from: p.map(x => ({ ...x })), to: best.pl, note: parts.join(' ') };
+  S.tidyNote = '';
 }
 
 document.addEventListener('click', e => {
@@ -474,26 +503,37 @@ document.addEventListener('click', e => {
   if (a === 'stay') return;
   e.stopPropagation();
   switch (a) {
-    case 'go': go(d.to); break;
+    case 'go': if (d.tab) S.replace = null; go(d.to); break;
     case 'open': go('oreum-' + d.id); break;
     case 'back': history.length > 1 ? history.back() : go('explore'); break;
     case 'situ': S.situ = d.v; render(); break;
-    case 'rainList': S.sort = 'short'; S.filter = 'all'; S.view = 'list'; go('explore'); render(); break;
+    case 'rainList': S.replace = null; S.sort = 'calm'; S.filter = 'all'; S.view = 'list'; go('explore'); render(); break;
+    case 'replace': S.replace = +d.id; S.sort = 'calm'; S.filter = 'all'; S.view = 'list'; go('explore'); render(); break;
+    case 'cancelReplace': S.replace = null; render(); break;
+    case 'applyTidy': S.orig = S.preview.from; S.plan = S.preview.to; S.tidyNote = S.preview.note; S.preview = null; S.confirmed = false; render(); break;
+    case 'cancelTidy': S.preview = null; render(); break;
+    case 'confirmAnyway': S.sheet = null; S.confirmed = true; render(); $('#view').scrollTop = 0; toast('오늘 일정 정했어요.'); break;
     case 'sort': S.sort = d.v; render(); break;
     case 'filter': S.filter = d.v; render(); break;
     case 'view': S.view = d.v; render(); break;
     case 'pin': S.pin = +d.id; render(); break;
     case 'add': S.sheet = { type: 'add', id: +d.id, t: null }; render(); break;
     case 'slot': S.sheet.t = +d.t; render(); break;
-    case 'doAdd': { const o = byId(S.sheet.id); S.plan.push({ id: o.id, t: S.sheet.t }); const t = S.sheet.t;
-      S.sheet = null; S.orig = null; S.tidyNote = ''; S.confirmed = false; render(); toast('오늘 ' + hh(t) + '에 담았어요.'); break; }
+    case 'doAdd': { const o = byId(S.sheet.id); const t = S.sheet.t; let msg = '오늘 ' + hh(t) + '에 담았어요.';
+      if (S.replace && inPlan(S.replace)) { msg = byId(S.replace).name + ' 대신 오늘 ' + hh(t) + '에 담았어요.'; S.plan = S.plan.filter(i => i.id !== S.replace); }
+      S.replace = null; S.plan.push({ id: o.id, t });
+      S.sheet = null; S.orig = null; S.preview = null; S.tidyNote = ''; S.confirmed = false;
+      go('plan'); render(); toast(msg); break; }   // 담은 뒤에는 [내 일정]으로 이동
     case 'closeSheet': S.sheet = null; render(); break;
     case 'report': S.sheet = { type: 'report', id: +d.id }; render(); break;
     case 'reportPick': S.sheet = null; render(); toast('알려 주셔서 고마워요. 확인할게요.'); break;
-    case 'remove': S.plan = S.plan.filter(i => i.id !== +d.id); S.orig = null; S.tidyNote = ''; S.confirmed = false; render(); toast('일정에서 뺐어요.'); break;
+    case 'remove': S.plan = S.plan.filter(i => i.id !== +d.id); S.orig = null; S.preview = null; S.tidyNote = ''; S.confirmed = false; render(); toast('일정에서 뺐어요.'); break;
     case 'tidy': tidy(); render(); break;
     case 'undo': S.plan = S.orig; S.orig = null; S.tidyNote = ''; render(); break;
-    case 'confirm': S.confirmed = true; render(); break;
+    case 'confirm':
+      if (S.plan.some(rained)) { S.sheet = { type: 'confirmRain' }; render(); }
+      else { S.confirmed = true; render(); $('#view').scrollTop = 0; toast('오늘 일정 정했어요.'); }
+      break;
     case 'edit': S.confirmed = false; render(); break;
     case 'notif': toast(d.v === 'y' ? '비 예보가 바뀌면 알려 드릴게요.' : '알림 없이 둘게요.'); break;
     case 'more': toast('더보기는 다음 버전에서 만들어요.'); break;
