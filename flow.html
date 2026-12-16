@@ -78,6 +78,19 @@
     .pair { grid-template-columns: 1fr 1fr; align-items: start; }
     .pair .tabbar { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
   }
+  .merged { margin-top: 26px; border-color: var(--tang); border-width: 2px; }
+  .phones { display: grid; grid-template-columns: 1fr; gap: 20px; justify-items: center; margin-top: 12px; }
+  @media (min-width: 900px) { .phones { grid-template-columns: repeat(3, 1fr); } }
+  .phone { width: 100%; max-width: 330px; border: 6px solid var(--basalt); border-radius: 30px; background: var(--paper); overflow: hidden; display: flex; flex-direction: column; }
+  .ph-top { padding: 12px 14px 6px; display: flex; flex-direction: column; }
+  .ph-top b { font-size: 18px; }
+  .ph-top span { font-size: 12px; color: var(--muted); }
+  .chips { display: flex; gap: 6px; padding: 4px 14px 8px; }
+  .chips i { font-style: normal; font-size: 12px; padding: 3px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); }
+  .chips i.on { background: var(--tang); border-color: var(--tang); color: #fff; font-weight: bold; }
+  .ph-body { padding: 4px 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .bar { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--basalt); color: #bbb; text-align: center; font-size: 12.5px; padding: 10px 0; }
+  .bar b { color: var(--canola); }
   .cmp { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 26px 0 8px; }
   .cmp h2 { margin: 0 0 10px; font-size: 17px; }
   .cmp table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
@@ -283,6 +296,58 @@
       <tr><td>더 맞는 사람</td><td>둘러보고 고르는 사람(윤서진 계획 단계, 정다은)</td><td>현장에서 빠르게 확인만 하는 사람(윤서진 이동·대기 중, 박민정)</td></tr>
     </table>
     <div class="pick"><b>추천: 첫 버전은 1안으로 만들고, 2안의 장점은 [오늘] 화면 안에 넣기.</b> 1안이 만들기 쉽고 기능을 늘리기도 쉽습니다. 다만 2안처럼 지금 상황에 맞는 질문을 [오늘] 화면에 "이동 중이면 → 다음 장소 혼잡도", "도착했으면 → 대기 시간·정보 확인"으로 바로 띄우면 두 안의 장점을 함께 가져갈 수 있습니다. (사용자 테스트로 확인한 결론이 아니라 제 판단입니다.)</div>
+  </section>
+
+  <section class="plan merged">
+    <h2 class="ptitle">통합안 · 1안의 탭 + 2안의 상황 인식 <small>모양: 휴대폰 화면 3장 — 탭 4개는 그대로, [오늘] 화면만 지금 상황에 맞게 바뀝니다</small></h2>
+
+    <div class="phones">
+
+      <div class="phone">
+        <div class="ph-top"><b>오늘</b><span>오전 8:10 · 숙소 · 비 예보</span></div>
+        <div class="chips"><i class="on">출발 전</i><i>이동 중</i><i>도착 후</i></div>
+        <div class="ph-body">
+          <div class="card must"><span class="t"><span class="tag">#2</span>비 예보 · 근처 실내 장소 5곳</span><span class="d">오후 비 → 실내 카페·박물관 제안</span></div>
+          <div class="card must"><span class="t"><span class="tag">#7</span>오늘 일정 짜기</span><span class="d">장소 담기 → 이동 적은 순서로 자동 정렬</span></div>
+          <div class="card must"><span class="t"><span class="tag">#1</span>지금 한산한 곳</span><span class="d">내 주변 덜 붐비는 곳</span></div>
+          <div class="card nice"><span class="t"><span class="tag">#6</span>휴무 · 운영 시간 변경</span><span class="d">담아 둔 곳이 바뀌면 알림</span></div>
+        </div>
+        <div class="bar"><b>오늘</b><span>탐색</span><span>내 일정</span><span>더보기</span></div>
+      </div>
+
+      <div class="phone">
+        <div class="ph-top"><b>오늘</b><span>오후 12:20 · 택시 이동 중</span></div>
+        <div class="chips"><i>출발 전</i><i class="on">이동 중</i><i>도착 후</i></div>
+        <div class="ph-body">
+          <div class="card must"><span class="t"><span class="tag">#1</span>다음 장소, 지금 붐비나?</span><span class="d">애월 카페 · 지금 붐빔 · 대기 약 40분</span></div>
+          <div class="card must"><span class="t"><span class="tag">#7</span>다음 일정 · 도착까지 12분</span><span class="d">늦어지면 순서를 바꿔 보기</span></div>
+          <div class="card nice"><span class="t"><span class="tag">#4</span>택시 호출</span><span class="d">승차 지점 · 예상 대기</span></div>
+          <div class="card nice"><span class="t"><span class="tag">#3</span>버스 도착 · 환승 경로</span><span class="d">실시간 도착 시간</span></div>
+        </div>
+        <div class="bar"><b>오늘</b><span>탐색</span><span>내 일정</span><span>더보기</span></div>
+      </div>
+
+      <div class="phone">
+        <div class="ph-top"><b>오늘</b><span>오후 12:50 · 가게 앞</span></div>
+        <div class="chips"><i>출발 전</i><i>이동 중</i><i class="on">도착 후</i></div>
+        <div class="ph-body">
+          <div class="card must"><span class="t"><span class="tag">#1</span>대기 시간 · 한산한 시간</span><span class="d">지금 1시간 40분 → 2시 30분 이후 한산</span></div>
+          <div class="card must"><span class="t"><span class="tag">#8</span>이 정보 믿어도 되나?</span><span class="d">확인일 3일 전 · 광고/오류 신고</span></div>
+          <div class="card must"><span class="t"><span class="tag">#2</span>대기가 길면 근처 대체 장소</span><span class="d">걸어서 5분 안 한산한 곳</span></div>
+          <div class="card nice"><span class="t"><span class="tag">#5</span>주차장 빈자리</span><span class="d">위치 · 입구까지 거리</span></div>
+        </div>
+        <div class="bar"><b>오늘</b><span>탐색</span><span>내 일정</span><span>더보기</span></div>
+      </div>
+
+    </div>
+
+    <section class="why">
+      <h2>어떻게 두 장점을 합쳤나</h2>
+      <p><b>1안에서 가져온 것:</b> 하단 탭 4개(오늘 · 탐색 · 내 일정 · 더보기)와 각 탭의 내용은 1안 그대로입니다. 그래서 익숙하고, [탐색]에서 마음껏 둘러볼 수 있고, 기능이 늘어도 칸만 추가하면 됩니다.</p>
+      <p><b>2안에서 가져온 것:</b> 첫 화면 [오늘]만 시간·위치·일정으로 지금 상황(출발 전 / 이동 중 / 도착 후)을 보고, 그때 필요한 질문을 맨 위에 올립니다. 윤서진은 탭을 옮기지 않고도 바로 답을 봅니다.</p>
+      <p><b>2안의 단점은 이렇게 막았습니다:</b> 상황을 잘못 맞혀도 맨 위 3개 버튼으로 바로 바꿀 수 있고, 어느 상황이든 나머지 기능은 탭에서 그대로 열립니다. 점선 기능은 해당 상황 화면에 카드 한 장 추가하면 됩니다.</p>
+    </section>
+    <p style="font-size:12.5px;color:var(--muted);margin:4px 2px 0">화면 속 시간·장소·숫자는 이해를 돕는 예시입니다. 상황을 어떻게 판단할지(시간·위치·일정 사용)는 제 제안이며 사용자 테스트나 개발 확인을 거치지 않았습니다.</p>
   </section>
 
   <footer>근거: docs/기능목록.md · docs/페르소나.md (가상 응답에 근거한 구성안입니다. 화면 설계는 제가 추천한 것으로 사용자 테스트를 거치지 않았습니다.)<br>'나중에' 기능(#9 다국어, #10 오름·올레길 코스)은 이 구조도에 그리지 않았습니다.</footer>
