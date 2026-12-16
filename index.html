@@ -116,6 +116,7 @@
   .secT::before { content:""; display:inline-block; width:18px; height:10px; margin-right:7px; vertical-align:-1px;
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3Cpath d='M0 10Q4 0 9 6Q13 1 18 10Z' fill='%235c8a4d'/%3E%3C/svg%3E") center/contain no-repeat; }
   .card.rain { background-image:radial-gradient(rgba(255,255,255,.08) 1.3px, transparent 1.7px); background-size:15px 15px; }
+  .hm { flex:0 0 64px; width:64px; height:auto; margin:0 4px -2px 0; position:relative; }
   /* v3: 대비·터치 크기·글자 크기 */
   :root { --muted:#5a5e61; --grass:#3f6b33; --crowd:#a8321f; }
   .btn { min-height:44px; }
@@ -381,7 +382,8 @@ function vExplore() {
   else if (!list.length) body = `<div class="card done" style="background:#fff;border-color:var(--line)"><svg class="g gy" viewBox="0 -8 100 108"><use href="#g-unknown"/></svg><div><h3>이 조건엔 오름이 없어요</h3><p>필터를 풀어 보세요.</p><button class="btn small primary" style="margin-top:8px" data-a="filter" data-v="all">필터 풀기</button></div></div>`;
   else if (S.view === 'map') body = vMap(list);
   else body = list.map(o => oCard(o)).join('');
-  return `<div class="head"><div><h1>${rep ? '대신할 곳 고르기' : '비 오기 전,<br>짧게 걷는 오름'}</h1><div class="sub">${rep ? `${rep.name}은 오후 2시부터 비에 걸려요` : '오후 2시부터 비'} · 오름 ${list.length}곳</div></div></div>
+  return `<div class="head"><div><h1>${rep ? '대신할 곳 고르기' : '비 오기 전,<br>짧게 걷는 오름'}</h1><div class="sub">${rep ? `${rep.name}은 오후 2시부터 비에 걸려요` : '오후 2시부터 비'} · 오름 ${list.length}곳</div></div>
+    <svg class="g hm" viewBox="0 -8 100 108" aria-hidden="true"><use href="#${rep ? 'g-rain' : 'g-calm'}"/></svg></div>
     ${rep ? `<div class="banner">고른 곳은 ${rep.name} 자리에 들어가요. <button class="link" data-a="cancelReplace">그만두기</button></div>` : ''}
     <div class="chips">${chips([['list','목록'],['map','지도']], 'view', S.view)}</div>
     <div class="chips">${chips([['calm','한산한 순'],['short','걷는 시간 짧은 순']], 'sort', S.sort)}</div>
