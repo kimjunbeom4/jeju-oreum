@@ -68,7 +68,7 @@
   .bar { display:flex; align-items:flex-end; gap:3px; height:54px; margin-top:12px; }
   .bar i { flex:1; border-radius:3px 3px 0 0; position:relative; }
   .bar i.now { outline:2px solid var(--basalt); outline-offset:1px; }
-  .barlbl { display:flex; gap:3px; font-size:10.5px; color:var(--muted); margin-top:2px; }
+  .barlbl { display:flex; gap:3px; font-size:12px; color:var(--muted); margin-top:2px; }
   .barlbl span { flex:1; text-align:center; }
 
   /* 상세 */
@@ -101,6 +101,27 @@
   .slot.on { border:2px solid var(--sea); background:var(--sea); color:#fff; font-weight:bold; }
   .slot.busy { border:2px solid #e7e1d1; background:#e7e1d1; color:#9a9588; cursor:default; }
   .opt { display:block; width:100%; text-align:left; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#fff; margin-top:8px; font-size:14.5px; }
+  /* v3: 대비·터치 크기·글자 크기 */
+  :root { --muted:#5a5e61; --grass:#3f6b33; --crowd:#a8321f; }
+  .btn { min-height:44px; }
+  .btn.small { min-height:44px; padding:10px 16px; font-size:14px; }
+  .btn.accent { color:var(--basalt); }
+  .btn.dis { color:#6b6558; }
+  .chip { min-height:40px; padding:8px 14px; font-size:14px; }
+  .chips { gap:8px; }
+  .chip.on { background:var(--sea); border-color:var(--sea); }
+  .b2 { background:var(--crowd); }
+  .badge { font-size:13px; padding:3px 10px; }
+  .tag, .note, .meta, .sub { font-size:13px; }
+  .tabs button { font-size:13px; }
+  .back { min-height:44px; padding:0 12px 0 0; }
+  .link { min-height:44px; display:inline-flex; align-items:center; font-size:14px; }
+  .slot { min-height:48px; }
+  .slot small { font-size:12px; opacity:1; }
+  .rain { padding-right:104px; min-height:140px; }
+  .rain .gy { width:86px; right:8px; top:12px; overflow:visible; }
+  .rain .btn.white { color:var(--sea); }
+  .rain .btn.ghostw { background:rgba(255,255,255,.22); color:#fff; border:1.5px solid rgba(255,255,255,.7); }
   .warn.ok { background:#e9f3e5; color:#2f5a25; }
   .slot small { display:block; font-size:10.5px; opacity:.8; line-height:1.2; }
   .slot.rain:not(.on):not(.busy) { background:#e6f2f5; border-color:#7fb6c4; }
@@ -293,7 +314,7 @@ function vToday() {
       <h3>오후 2시부터 비가 와요</h3>
       <p>${rainN ? `어제 담은 일정 중 야외 ${rainN}곳이 걸려요.` : '담아 둔 일정은 비를 피할 수 있어요.'}</p>
       <div class="row"><button class="btn small white" data-a="rainList">비 오기 전에 다녀올 오름 보기</button>
-      <button class="btn small white" data-a="go" data-to="plan" style="background:rgba(255,255,255,.18);color:#fff">어제 일정 점검</button></div>
+      <button class="btn small white" data-a="go" data-to="plan" style="background:rgba(255,255,255,.22);color:#fff;border:1.5px solid rgba(255,255,255,.7)">어제 일정 점검</button></div>
     </div>`;
   } else if (S.situ === 'moving') {
     const n = p[0];
@@ -326,7 +347,7 @@ function oCard(o, withAdd = true) {
     <div class="meta"><span>${o.walk.label}</span><span>해발 ${o.elevation_m}m</span></div>
     <p style="margin-top:6px">${crowdLine(o.id, 10)}</p>
     ${withAdd ? `<div class="act"><button class="btn small ${has ? 'dis' : 'primary'}" data-a="${has ? 'noop' : 'add'}" data-id="${o.id}">${hasLabel}</button>
-    <span class="tag ex">마지막 확인 3일 전 (예시)</span></div>` : ''}
+    <span class="tag ex">확인 3일 전</span></div>` : ''}
   </div>`;
 }
 
@@ -339,7 +360,9 @@ function vExplore() {
   list.sort((a, b) => (inPlan(a.id) - inPlan(b.id)) || (S.sort === 'calm' ? crowd(a.id, 10) - crowd(b.id, 10) : a.walk.max - b.walk.max));
   const chips = (arr, key, cur) => arr.map(([k, t]) => `<button class="chip ${cur===k?'on':''}" data-a="${key}" data-v="${k}">${t}</button>`).join('');
   let body;
-  if (!list.length) body = `<div class="card done" style="background:#fff;border-color:var(--line)"><svg class="g gy" viewBox="0 -8 100 108"><use href="#g-unknown"/></svg><div><h3>이 조건엔 오름이 없어요</h3><p>필터를 풀어 보세요.</p><button class="btn small primary" style="margin-top:8px" data-a="filter" data-v="all">필터 풀기</button></div></div>`;
+  const allIn = list.length === 0 && S.filter === 'all' && O.every(o => inPlan(o.id));
+  if (allIn) body = vNotFound('담을 수 있는 곳을 다 담았어요', '다른 곳으로 바꾸려면 일정에서 하나를 빼 주세요.', '내 일정 보기', 'plan');
+  else if (!list.length) body = `<div class="card done" style="background:#fff;border-color:var(--line)"><svg class="g gy" viewBox="0 -8 100 108"><use href="#g-unknown"/></svg><div><h3>이 조건엔 오름이 없어요</h3><p>필터를 풀어 보세요.</p><button class="btn small primary" style="margin-top:8px" data-a="filter" data-v="all">필터 풀기</button></div></div>`;
   else if (S.view === 'map') body = vMap(list);
   else body = list.map(o => oCard(o)).join('');
   return `<div class="head"><div><h1>${rep ? '대신할 곳 고르기' : '비 오기 전,<br>짧게 걷는 오름'}</h1><div class="sub">${rep ? `${rep.name}은 오후 2시부터 비에 걸려요` : '오후 2시부터 비'} · 오름 ${list.length}곳</div></div></div>
@@ -361,10 +384,14 @@ function vMap(list) {
     ${sel ? `<div class="card ocard" data-a="open" data-id="${sel.id}" role="button"><div class="top"><b>${sel.name}</b>${crowdBadge(sel.id)}</div><p>${sel.place} · ${sel.walk.label}</p></div>` : '<div class="sub" style="margin-top:8px">핀을 눌러 보세요.</div>'}`;
 }
 
+function vNotFound(title, msg, btn = '오늘로 돌아가기', to = 'today') {
+  return `<div class="card done" style="background:#fff;border-color:var(--line);margin-top:24px"><svg class="g gy" viewBox="0 -8 100 108" aria-hidden="true"><use href="#g-unknown"/></svg>
+    <div><h3>${title}</h3><p>${msg}</p><button class="btn small primary" style="margin-top:8px" data-a="go" data-to="${to}" data-tab="1">${btn}</button></div></div>`;
+}
 function vDetail(id) {
-  const o = byId(id); if (!o) return vExplore();
+  const o = byId(id); if (!o) return vNotFound('찾는 오름이 없어요', '주소가 바뀌었거나 없는 곳이에요.');
   const has = inPlan(o.id);
-  const bars = CROWD[o.id].map((v, i) => `<i style="height:${Math.max(12, v)}%;background:${['#5c8a4d','#c9c3b3','#f28c1b'][lvl(v)]}" ${i === 2 ? 'class="now"' : ''}></i>`).join('');
+  const bars = CROWD[o.id].map((v, i) => `<i style="height:${Math.max(12, v)}%;background:${['#3f6b33','#c9c3b3','#a8321f'][lvl(v)]}" ${i === 2 ? 'class="now"' : ''}></i>`).join('');
   const lbl = CROWD[o.id].map((_, i) => `<span>${i % 2 ? '' : (8 + i)}</span>`).join('');
   return `<button class="back" data-a="back">‹ 뒤로</button>
     <div class="head" style="margin-top:2px"><div><h1>${o.name}</h1><div class="sub">${o.place}</div></div></div>
@@ -388,7 +415,7 @@ function vPlan() {
   let cards = '';
   p.forEach((it, i) => {
     const o = byId(it.id); const r = rained(it); const l = lvl(crowd(o.id, Math.floor(it.t / 60)));
-    if (i) cards += `<div class="leg">이동 ${dur(driveMin(p[i-1].id, it.id))} (예시)</div>`;
+    if (i) cards += `<div class="leg">이동 ${dur(driveMin(p[i-1].id, it.id))}</div>`;
     cards += `<div class="card stop"><div class="time">${hh(it.t)} – ${hh(endOf(it))}</div>
       <h3><span data-a="open" data-id="${o.id}" style="cursor:pointer">${o.name}</span><span class="badge b${l}">${LV[l]}</span></h3>
       <p>${o.walk.label}</p>
@@ -406,12 +433,13 @@ function vPlan() {
       <div class="act" style="display:flex;gap:8px;margin-top:10px"><button class="btn small primary" data-a="applyTidy">바꾸기</button><button class="btn small ghost" data-a="cancelTidy">그대로 두기</button></div></div>`; })() : '';
   const doneCard = S.confirmed ? `<div class="card done"><svg class="g gy" viewBox="0 -8 100 108"><use href="#g-calm"/></svg><div><h3>오늘 일정 정했어요.</h3><p>${rainN ? `비에 걸리는 곳이 ${rainN}곳 남아 있어요. ` : ''}비 예보가 바뀌면 알려 드릴까요?</p>
     <div class="act" style="display:flex;gap:8px;margin-top:8px"><button class="btn small primary" data-a="notif" data-v="y">알려 주세요</button><button class="btn small ghost" data-a="notif" data-v="n">괜찮아요</button></div></div></div>` : '';
-  return `<div class="head"><div><h1>둘째 날 일정</h1><div class="sub">총 이동 ${dur(legs())} (예시)${p.length ? ` · ${rainN ? `야외 ${rainN}곳이 비에 걸려요` : '비에 걸리는 곳이 없어요'}` : ''}</div></div></div>
+  return `<div class="head"><div><h1>둘째 날 일정</h1><div class="sub">총 이동 ${dur(legs())}${p.length ? ` · ${rainN ? `야외 ${rainN}곳이 비에 걸려요` : '비에 걸리는 곳이 없어요'}` : ''}</div></div></div>
     ${doneCard}
     ${p.length ? `<div class="row"><button class="btn small primary" data-a="tidy" ${p.length < 2 ? 'disabled' : ''}>동선 정리</button>${S.orig ? '<button class="btn small ghost" data-a="undo">원래대로</button>' : ''}<button class="btn small ghost" data-a="go" data-to="explore">장소 더 담기</button></div>
     <div class="sub" style="margin-top:6px">${S.tidyNote || '카드를 눌러 장소를 보고, 필요 없으면 빼요.'}</div>` : ''}
     ${pv}
     ${p.length ? cards : empty}
+    <div class="note" style="margin-bottom:70px">이동 시간과 혼잡도는 예시예요. 실제 통계를 연결하기 전이에요.</div>
     ${p.length ? `<div class="cta"><button class="btn ${S.confirmed ? 'ghost' : 'accent'}" data-a="${S.confirmed ? 'edit' : 'confirm'}">${S.confirmed ? '다시 고치기' : '오늘 일정 정하기'}</button></div>` : ''}`;
 }
 
@@ -463,10 +491,15 @@ function sheetReport() {
 function render() {
   const r = S.route; const v = $('#view');
   let html, tab = 'today';
-  if (r === 'today') { html = vToday(); tab = 'today'; }
-  else if (r === 'explore') { html = vExplore(); tab = 'explore'; }
-  else if (r === 'plan') { html = vPlan(); tab = 'plan'; }
-  else if (r.startsWith('oreum-')) { html = vDetail(r.slice(6)); tab = 'explore'; }
+  try {
+    if (r === 'today') { html = vToday(); tab = 'today'; }
+    else if (r === 'explore') { html = vExplore(); tab = 'explore'; }
+    else if (r === 'plan') { html = vPlan(); tab = 'plan'; }
+    else if (r.startsWith('oreum-')) { html = vDetail(r.slice(6)); tab = 'explore'; }
+    else html = vNotFound('이 화면은 없어요', '주소가 바뀌었거나 잘못 들어왔어요.');
+  } catch (err) {
+    html = vNotFound('화면을 못 그렸어요', '잠시 뒤에 다시 해 보세요. 담아 둔 일정은 그대로예요.', '오늘로 돌아가기');
+  }
   v.innerHTML = html;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   const sh = S.sheet;
