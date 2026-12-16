@@ -8,20 +8,28 @@
   :root { --sea:#0b6e83; --tang:#f28c1b; --grass:#5c8a4d; --basalt:#2b2f33; --sand:#f4efe4; --paper:#fffdf8; --line:#e4dccb; --muted:#6b6f72; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--sand); color:var(--basalt); font:15px/1.55 "Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
-  .wrap { max-width:1240px; margin:0 auto; padding:18px 18px 28px; }
-  .top { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px 24px; margin-bottom:14px; }
-  .top h1 { margin:0; font-size:30px; line-height:1.1; }
-  .top h1 small { display:block; font-size:12.5px; font-weight:normal; color:var(--muted); letter-spacing:.04em; margin-bottom:4px; }
-  .top p { margin:0; font-size:15px; max-width:520px; }
-  .kw { display:flex; gap:8px; }
-  .kw i { font-style:normal; font-weight:bold; font-size:13px; padding:4px 14px; border-radius:999px; color:#fff; }
+  .wrap { max-width:1240px; margin:0 auto; padding:16px 18px 28px; }
+  svg.g { display:block; overflow:visible; }
+
+  /* 상단: 캐릭터 + 콘셉트 */
+  .hero { display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; background:var(--basalt); color:#fff; border-radius:22px; padding:14px 24px 14px 18px; margin-bottom:14px; position:relative; overflow:hidden; }
+  .hero::after { content:""; position:absolute; right:-40px; top:-60px; width:220px; height:220px; border-radius:50%; background:rgba(242,140,27,.14); }
+  .hero .mascot { flex:0 0 118px; }
+  .hero .txt { flex:1 1 320px; position:relative; z-index:1; }
+  .hero small { color:#f6c945; letter-spacing:.04em; font-size:12.5px; }
+  .hero h1 { margin:2px 0 4px; font-size:32px; line-height:1.1; }
+  .hero p { margin:0; font-size:15px; color:#e6e6e6; max-width:520px; }
+  .hero .say1 { position:relative; z-index:1; background:#fff; color:var(--basalt); border-radius:16px 16px 16px 4px; padding:10px 15px; font-size:14.5px; max-width:250px; }
+  .hero .say1 b { display:block; font-size:12px; color:var(--tang); margin-bottom:1px; }
+  .kw { display:flex; gap:7px; margin-top:9px; }
+  .kw i { font-style:normal; font-weight:bold; font-size:12.5px; padding:3px 13px; border-radius:999px; color:#fff; }
+
   .board { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:14px; }
   @media (max-width:980px) { .board { grid-template-columns:1fr; } }
   .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:16px 18px; }
   .panel h2 { margin:0 0 10px; font-size:13px; letter-spacing:.06em; color:var(--muted); }
   .panel h2 b { color:var(--tang); }
 
-  /* 색 */
   .swatches { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .sw { border-radius:14px; padding:44px 12px 10px; color:#fff; }
   .sw b { display:block; font-size:16px; }
@@ -29,8 +37,6 @@
   .sw code { font-size:12px; }
   .bg-note { margin-top:10px; padding:9px 12px; border-radius:10px; background:var(--sand); font-size:12.5px; display:flex; gap:8px; align-items:center; }
   .bg-note i { width:18px; height:18px; border-radius:5px; background:var(--sand); border:1px solid #c9bfa6; display:inline-block; flex:0 0 18px; }
-
-  /* 버튼 */
   .btns { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
   .btn { border:0; border-radius:14px; padding:13px 16px; font:bold 15px "Malgun Gothic",sans-serif; cursor:pointer; text-align:center; }
   .btn.primary { background:var(--sea); color:#fff; }
@@ -44,58 +50,131 @@
   .chip.on { background:var(--tang); border-color:var(--tang); color:#fff; font-weight:bold; }
   .lbl { font-size:12px; color:var(--muted); margin:8px 0 3px; }
 
-  /* 카드 */
   .phone { background:#fff; border:1px solid var(--line); border-radius:20px; padding:12px; display:flex; flex-direction:column; gap:10px; }
-  .card { border-radius:14px; padding:12px 14px; border:1px solid var(--line); background:var(--paper); }
+  .card { border-radius:14px; padding:12px 14px; border:1px solid var(--line); background:var(--paper); position:relative; }
   .card h3 { margin:0; font-size:15px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .card p { margin:3px 0 0; font-size:13px; color:#4a4d50; }
-  .card.rain { background:var(--sea); border-color:var(--sea); color:#fff; }
+  .card.rain { background:var(--sea); border-color:var(--sea); color:#fff; padding-right:78px; min-height:96px; }
   .card.rain p { color:#e6f4f7; }
+  .card.rain .corner { position:absolute; right:6px; bottom:2px; width:68px; }
   .badge { font-size:12px; font-weight:bold; padding:2px 10px; border-radius:999px; color:#fff; white-space:nowrap; }
   .b-calm { background:var(--grass); } .b-mid { background:#fff; color:var(--basalt); border:1.5px solid var(--basalt); } .b-busy { background:var(--tang); }
   .meta { font-size:12px; color:var(--muted); margin-top:6px; display:flex; justify-content:space-between; gap:8px; }
   .bar { display:flex; align-items:flex-end; gap:3px; height:34px; margin-top:8px; }
   .bar i { flex:1; border-radius:3px 3px 0 0; }
-  .card.warn { border:2px solid var(--tang); background:#fff7ea; }
+  .card.warn { border:2px solid var(--tang); background:#fff7ea; display:flex; gap:10px; align-items:center; }
   .card.warn h3 { color:#9a4f00; }
+  .card.warn .mini { flex:0 0 46px; width:46px; height:auto; }
   .trust { display:inline-block; font-size:11.5px; background:#eef2ee; color:#3d6b32; border-radius:6px; padding:1px 7px; }
 
-  /* 안내 문구 */
   .say { display:flex; flex-direction:column; gap:9px; }
-  .row { display:flex; gap:9px; align-items:flex-start; }
-  .av { width:36px; height:36px; flex:0 0 36px; border-radius:50%; background:var(--tang); display:flex; align-items:center; justify-content:center; font-size:19px; }
-  .bubble { background:#fff; border:1px solid var(--line); border-radius:4px 14px 14px 14px; padding:7px 12px; font-size:13.5px; }
+  .row { display:flex; gap:9px; align-items:flex-end; }
+  .row .face { flex:0 0 42px; width:42px; height:auto; }
+  .bubble { background:#fff; border:1px solid var(--line); border-radius:14px 14px 14px 4px; padding:7px 12px; font-size:13.5px; }
   .bubble small { display:block; color:var(--muted); font-size:11.5px; }
   .dont { margin-top:12px; border-top:1px dashed #cfc6b0; padding-top:10px; font-size:13px; }
   .dont b { color:#a33a1c; }
   .dont s { color:#a33a1c; text-decoration-thickness:1.5px; }
   .dont li { margin:3px 0; }
   .dont ul { margin:6px 0 0; padding-left:18px; }
+
+  /* 표정 */
+  .faces { margin-top:14px; display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+  @media (max-width:980px) { .faces { grid-template-columns:repeat(2,1fr); } }
+  .fc { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:12px 10px 12px; text-align:center; }
+  .fc svg { width:84px; margin:0 auto; }
+  .fc b { display:block; font-size:14px; margin-top:4px; }
+  .fc span { display:block; font-size:12.5px; color:var(--muted); line-height:1.4; margin-top:2px; }
+  .fc.ban { background:#fff3ef; border-style:dashed; border-color:#d9a89c; }
+  .fc.ban svg { opacity:.35; filter:grayscale(.6); }
+  .fc.ban b { color:#a33a1c; }
+  .rules { margin-top:10px; font-size:13px; color:#4a4d50; display:flex; flex-wrap:wrap; gap:6px 18px; }
+  .rules b { color:var(--sea); }
   footer { font-size:12px; color:var(--muted); margin-top:12px; }
 </style>
 </head>
 <body>
+
+<!-- 귤이 표정 5가지 (같은 몸, 표정과 우산만 다름) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="gbody">
+      <ellipse cx="50" cy="94" rx="22" ry="3.5" fill="#2b2f33" opacity=".12"/>
+      <circle cx="50" cy="62" r="29" fill="#f28c1b"/>
+      <ellipse cx="38" cy="48" rx="9" ry="5" fill="#fbc27a" opacity=".75" transform="rotate(-35 38 48)"/>
+      <circle cx="30" cy="69" r="4.6" fill="#ff7b4a" opacity=".5"/>
+      <circle cx="70" cy="69" r="4.6" fill="#ff7b4a" opacity=".5"/>
+    </g>
+    <g id="gleaf">
+      <path d="M50 34 q-2 -6 2 -9" stroke="#3d6b32" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M52 29 q14 -13 25 -2 q-13 11 -25 2z" fill="#5c8a4d"/>
+      <path d="M54 28 q10 -4 17 -1" stroke="#3d6b32" stroke-width="1.2" fill="none" opacity=".6"/>
+    </g>
+    <g id="gumb">
+      <path d="M8 40 Q50 -14 92 40 Q81 33 71 40 Q60 33 50 40 Q40 33 29 40 Q19 33 8 40Z" fill="#0b6e83"/>
+      <path d="M50 40 Q44 8 50 -2 Q56 8 50 40Z" fill="#0f8aa3" opacity=".7"/>
+      <circle cx="50" cy="-3" r="2.5" fill="#2b2f33"/>
+      <path d="M50 40 v6" stroke="#2b2f33" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g id="gdrops" fill="#8ec9d6"><path d="M9 14 q3 5 0 7 q-3 -2 0 -7z"/><path d="M94 22 q3 5 0 7 q-3 -2 0 -7z"/><path d="M84 6 q2.5 4 0 6 q-2.5 -2 0 -6z"/></g>
+
+    <symbol id="g-basic" viewBox="0 -8 100 108"><use href="#gbody"/><use href="#gleaf"/>
+      <circle cx="40" cy="60" r="2.8" fill="#2b2f33"/><circle cx="60" cy="60" r="2.8" fill="#2b2f33"/>
+      <path d="M43 70 q7 6 14 0" stroke="#2b2f33" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+
+    <symbol id="g-rain" viewBox="0 -8 100 108"><use href="#gbody"/><use href="#gumb"/><use href="#gdrops"/>
+      <circle cx="40" cy="62" r="2.8" fill="#2b2f33"/><circle cx="60" cy="62" r="2.8" fill="#2b2f33"/>
+      <path d="M44 72 q6 4 12 0" stroke="#2b2f33" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+
+    <symbol id="g-busy" viewBox="0 -8 100 108"><use href="#gbody"/><use href="#gleaf"/>
+      <circle cx="39" cy="59" r="5.2" fill="#fff"/><circle cx="61" cy="59" r="5.2" fill="#fff"/>
+      <circle cx="39.6" cy="60" r="2.4" fill="#2b2f33"/><circle cx="60.4" cy="60" r="2.4" fill="#2b2f33"/>
+      <path d="M33 50 q6 -4 12 -1 M55 49 q6 -3 12 1" stroke="#2b2f33" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="50" cy="73" rx="3.6" ry="4.4" fill="#7a3b00"/>
+      <path d="M76 46 q5 8 0 11 q-5 -3 0 -11z" fill="#8ec9d6"/></symbol>
+
+    <symbol id="g-calm" viewBox="0 -8 100 108"><use href="#gbody"/><use href="#gleaf"/>
+      <path d="M34 61 q5 -6 10 0 M56 61 q5 -6 10 0" stroke="#2b2f33" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M41 69 q9 11 18 0z" fill="#7a3b00" stroke="#2b2f33" stroke-width="2" stroke-linejoin="round"/></symbol>
+
+    <symbol id="g-unknown" viewBox="0 -8 100 108"><g transform="rotate(-7 50 62)"><use href="#gbody"/><use href="#gleaf"/>
+      <circle cx="40" cy="61" r="2.8" fill="#2b2f33"/><circle cx="60" cy="61" r="2.8" fill="#2b2f33"/>
+      <path d="M34 52 l9 -3 M57 51 l9 2" stroke="#2b2f33" stroke-width="2" stroke-linecap="round"/>
+      <path d="M44 73 h12" stroke="#2b2f33" stroke-width="2.4" stroke-linecap="round"/></g>
+      <text x="80" y="40" font-size="26" font-weight="bold" fill="#0b6e83" font-family="sans-serif">?</text></symbol>
+
+    <symbol id="g-pushy" viewBox="0 -8 100 108"><use href="#gbody"/><use href="#gleaf"/>
+      <path d="M33 57 l9 4 M67 57 l-9 4" stroke="#2b2f33" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="40" cy="63" r="2.4" fill="#2b2f33"/><circle cx="60" cy="63" r="2.4" fill="#2b2f33"/>
+      <path d="M42 77 q8 -7 16 0" stroke="#2b2f33" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <text x="76" y="34" font-size="24" font-weight="bold" fill="#d6281c" font-family="sans-serif">!!</text></symbol>
+  </defs>
+</svg>
+
 <div class="wrap">
 
-  <div class="top">
-    <h1><small>제주 여행 도우미 · 콘셉트 보드</small>오늘, 제주</h1>
-    <p>비 오고 붐벼도 오늘 일정이 막히지 않게, 솔직한 정보로 하루를 정해 주는 도우미.</p>
-    <div class="kw"><i style="background:var(--sea)">담백한</i><i style="background:var(--tang)">솔직한</i><i style="background:var(--grass)">한눈에</i></div>
+  <div class="hero">
+    <div class="mascot"><svg class="g" viewBox="0 -8 100 108" width="118" height="127" role="img" aria-label="귤이, 우산 쓴 감귤 캐릭터"><use href="#g-rain"/></svg></div>
+    <div class="say1"><b>귤이</b>비가 와요. 오늘 일정부터 정해요.</div>
+    <div class="txt">
+      <small>제주 여행 도우미 · 콘셉트 보드</small>
+      <h1>오늘, 제주</h1>
+      <p>비 오고 붐벼도 오늘 일정이 막히지 않게, 솔직한 정보로 하루를 정해 주는 도우미.</p>
+      <div class="kw"><i style="background:var(--sea)">담백한</i><i style="background:var(--tang)">솔직한</i><i style="background:var(--grass)">한눈에</i></div>
+    </div>
   </div>
 
   <div class="board">
 
-    <!-- 1 색과 버튼 -->
     <section class="panel">
       <h2><b>1</b> · 색과 버튼</h2>
       <div class="swatches">
-        <div class="sw" style="background:var(--sea)"><b>바다</b><code>#0b6e83</code><span>주요 버튼 · 중요한 카드</span></div>
-        <div class="sw" style="background:var(--tang)"><b>감귤</b><code>#f28c1b</code><span>선택 · 강조 · 붐빔</span></div>
-        <div class="sw" style="background:var(--grass)"><b>초록</b><code>#5c8a4d</code><span>한산 · 완료</span></div>
-        <div class="sw" style="background:var(--basalt)"><b>현무암</b><code>#2b2f33</code><span>글자 · 탭바 · 테두리</span></div>
+        <div class="sw" style="background:var(--sea)"><b>바다</b><code>#0b6e83</code><span>주요 버튼 · 우산 · 중요한 카드</span></div>
+        <div class="sw" style="background:var(--tang)"><b>감귤</b><code>#f28c1b</code><span>귤이의 몸 · 선택 · 붐빔</span></div>
+        <div class="sw" style="background:var(--grass)"><b>초록</b><code>#5c8a4d</code><span>귤이의 잎 · 한산 · 완료</span></div>
+        <div class="sw" style="background:var(--basalt)"><b>현무암</b><code>#2b2f33</code><span>글자 · 탭바 · 귤이의 눈</span></div>
       </div>
       <div class="bg-note"><i></i>바탕은 모래색 <code>#f4efe4</code>. 색은 쓸 곳에만 씁니다.</div>
-
       <div class="btns">
         <div class="lbl">상황 칩</div>
         <div class="chips"><span class="chip on">출발 전</span><span class="chip">이동 중</span><span class="chip">도착 후</span></div>
@@ -106,7 +185,6 @@
       </div>
     </section>
 
-    <!-- 2 카드 -->
     <section class="panel">
       <h2><b>2</b> · 카드 (휴대폰 화면)</h2>
       <div class="phone">
@@ -114,8 +192,8 @@
           <h3>오후 2시부터 비가 와요</h3>
           <p>어제 담은 일정 중 야외 2곳이 걸려요.</p>
           <div style="margin-top:9px"><span class="badge" style="background:#fff;color:var(--sea)">실내 장소 5곳 보기</span></div>
+          <svg class="g corner" viewBox="0 -8 100 108" aria-hidden="true"><use href="#g-rain"/></svg>
         </div>
-
         <div class="card">
           <h3>월정리 해변 카페 <span class="badge b-busy">붐빔</span></h3>
           <p>보통 이 시간엔 대기 40분 안팎이에요.</p>
@@ -127,29 +205,26 @@
           </div>
           <div class="meta"><span>2시 30분 이후가 한산한 편</span><span class="trust">10분 전 제보</span></div>
         </div>
-
         <div class="card">
           <h3>제주 현무암 미술관 <span class="badge b-calm">한산</span></h3>
           <p>실내 · 걸어서 5분 · 대기 없음</p>
           <div class="meta"><span>마지막 확인 3일 전</span><span style="color:#a33a1c">광고·오류 신고</span></div>
         </div>
-
         <div class="card warn">
-          <h3>이 정보는 3주 전 확인이에요</h3>
-          <p>운영 시간이 달라졌을 수 있어요.</p>
+          <svg class="g mini" viewBox="0 -8 100 108" aria-hidden="true"><use href="#g-unknown"/></svg>
+          <div><h3>이 정보는 3주 전 확인이에요</h3><p>운영 시간이 달라졌을 수 있어요.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- 3 안내 문구 -->
     <section class="panel">
       <h2><b>3</b> · 안내 문구 (귤이, 해요체 짧게)</h2>
       <div class="say">
-        <div class="row"><div class="av">🍊</div><div class="bubble"><small>비 예보</small>오후 2시부터 비가 와요. 어제 담은 일정 중 야외 2곳이 걸려요.</div></div>
-        <div class="row"><div class="av">🍊</div><div class="bubble"><small>혼잡도</small>보통 이 시간엔 붐벼요. 2시 30분 이후가 한산한 편이에요.</div></div>
-        <div class="row"><div class="av">🍊</div><div class="bubble"><small>이용자 제보</small>10분 전 제보로는 대기 40분이래요.</div></div>
-        <div class="row"><div class="av">🍊</div><div class="bubble"><small>데이터 없음</small>여기는 아직 정보가 적어요. 다녀오시면 알려 주세요.</div></div>
-        <div class="row"><div class="av">🍊</div><div class="bubble"><small>일정 확정</small>오늘 일정 정했어요.</div></div>
+        <div class="row"><svg class="g face" viewBox="0 -8 100 108" aria-hidden="true"><use href="#g-rain"/></svg><div class="bubble"><small>비 예보</small>오후 2시부터 비가 와요. 어제 담은 일정 중 야외 2곳이 걸려요.</div></div>
+        <div class="row"><svg class="g face" viewBox="0 -8 100 108" aria-hidden="true"><use href="#g-busy"/></svg><div class="bubble"><small>혼잡도</small>보통 이 시간엔 붐벼요. 2시 30분 이후가 한산한 편이에요.</div></div>
+        <div class="row"><svg class="g face" viewBox="0 -8 100 108" aria-hidden="true"><use href="#g-basic"/></svg><div class="bubble"><small>이용자 제보</small>10분 전 제보로는 대기 40분이래요.</div></div>
+        <div class="row"><svg class="g face" viewBox="0 -8 100 108" aria-hidden="true"><use href="#g-unknown"/></svg><div class="bubble"><small>데이터 없음</small>여기는 아직 정보가 적어요. 다녀오시면 알려 주세요.</div></div>
+        <div class="row"><svg class="g face" viewBox="0 -8 100 108" aria-hidden="true"><use href="#g-calm"/></svg><div class="bubble"><small>일정 확정</small>오늘 일정 정했어요.</div></div>
       </div>
       <div class="dont">
         <b>이렇게는 쓰지 않아요</b>
@@ -163,7 +238,23 @@
     </section>
   </div>
 
-  <footer>근거: docs/콘셉트.md · 가상 응답에 근거한 제안이며 사용자 테스트 전입니다. 화면 속 장소·시간·숫자는 예시입니다.</footer>
+  <!-- 귤이 표정과 규칙 -->
+  <div class="faces">
+    <div class="fc"><svg viewBox="0 -8 100 108" class="g"><use href="#g-basic"/></svg><b>기본</b><span>"10분 전 제보로는 대기 40분이래요."<br>담담하게 알려 줄 때</span></div>
+    <div class="fc"><svg viewBox="0 -8 100 108" class="g"><use href="#g-rain"/></svg><b>비 예보</b><span>"비가 와요. 이렇게 해요."<br>우산을 펴고 대안을 건넴</span></div>
+    <div class="fc"><svg viewBox="0 -8 100 108" class="g"><use href="#g-busy"/></svg><b>붐빔</b><span>"보통 이 시간엔 붐벼요."<br>놀라되 겁주지 않음</span></div>
+    <div class="fc"><svg viewBox="0 -8 100 108" class="g"><use href="#g-calm"/></svg><b>한산 · 완료</b><span>"오늘 일정 정했어요."<br>눈을 감고 조용히 웃음</span></div>
+    <div class="fc"><svg viewBox="0 -8 100 108" class="g"><use href="#g-unknown"/></svg><b>모름</b><span>"아직 정보가 적어요."<br>모르는 건 모른다고</span></div>
+  </div>
+  <div class="faces" style="grid-template-columns:1fr;margin-top:12px">
+    <div class="fc ban" style="display:flex;align-items:center;gap:16px;text-align:left;padding:10px 16px">
+      <svg viewBox="0 -8 100 108" class="g" style="width:64px;flex:0 0 64px;margin:0"><use href="#g-pushy"/></svg>
+      <div><b>이런 귤이는 만들지 않아요</b><span style="display:inline">찡그리고 "서두르세요!!"라며 재촉하거나, 모든 화면에서 따라다니며 정보를 가리는 모습. 귤이는 비 예보 카드 · 빈 화면 · 오류 안내에만 작게 나옵니다.</span></div>
+    </div>
+  </div>
+  <div class="rules"><span><b>생김새</b> 우산 쓴 작은 감귤 · 잎 하나</span><span><b>성격</b> 말수 적은 안내자</span><span><b>말투</b> 해요체, 한 번에 한 가지 정보</span><span><b>색</b> 몸 감귤 · 우산 바다 · 잎 초록</span></div>
+
+  <footer>근거: docs/콘셉트.md · 가상 응답에 근거한 제안이며 사용자 테스트 전입니다. 화면 속 장소·시간·숫자는 예시입니다. 귤이의 모습은 제가 그린 시안입니다.</footer>
 </div>
 </body>
 </html>
