@@ -91,6 +91,25 @@
   .ph-body { padding: 4px 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .bar { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--basalt); color: #bbb; text-align: center; font-size: 12.5px; padding: 10px 0; }
   .bar b { color: var(--canola); }
+  .foreign { margin-top: 26px; }
+  .fl-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; margin: 6px 0 10px; }
+  .fl-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .dot.r { background: #d6281c; } .dot.a { background: #e0a100; } .dot.g { background: #5c8a4d; } .dot.p { background: #6b4bb8; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .st { background: var(--paper); border: 1px solid var(--line); border-left: 7px solid; border-radius: 10px; padding: 9px 11px; font-size: 13px; }
+  .st.r { border-left-color: #d6281c; background: #fff4f2; }
+  .st.a { border-left-color: #e0a100; background: #fffbe8; }
+  .st.g { border-left-color: #5c8a4d; background: #f1f8ee; }
+  .st b { display: block; font-size: 13.5px; } .st b small { font-weight: normal; color: var(--muted); }
+  .st p { margin: 3px 0 5px; line-height: 1.45; }
+  .st em { font-style: normal; font-size: 12px; font-weight: bold; color: #6b4bb8; }
+  .subh { margin: 20px 0 6px; font-size: 15px; }
+  .fcols { grid-template-columns: repeat(4, 1fr); row-gap: 26px; }
+  @media (max-width: 880px) { .fcols { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .fcols { grid-template-columns: 1fr; } }
+  .card.add { background: #f1ecfb; border-color: #6b4bb8; color: var(--basalt); }
+  .card.add .tag { background: #6b4bb8; color: #fff; }
   .flowsec { margin-top: 26px; }
   .flowsec svg.mind { max-width: 900px; margin: 8px auto 0; }
   .cmp { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 26px 0 8px; }
@@ -484,7 +503,72 @@
     </section>
   </section>
 
-  <footer>근거: docs/기능목록.md · docs/페르소나.md (가상 응답에 근거한 구성안입니다. 화면 설계는 제가 추천한 것으로 사용자 테스트를 거치지 않았습니다.)<br>'나중에' 기능(#9 다국어, #10 오름·올레길 코스)은 이 구조도에 그리지 않았습니다.</footer>
+  <section class="plan foreign">
+    <h2 class="ptitle">외국인 여행자(천쯔한)가 같은 흐름을 따라가면 <small>위 흐름도의 순서대로, 어디서 막히는지 + 그걸 풀기 위해 추가할 메뉴 · 근거: 외국인 6명(가상 응답)과 페르소나 천쯔한</small></h2>
+
+    <div class="fl-legend">
+      <span><i class="dot r"></i>완전히 막힘 5곳</span>
+      <span><i class="dot a"></i>불편하지만 진행 가능 3곳</span>
+      <span><i class="dot g"></i>그대로 통과 2곳</span>
+      <span><i class="dot p"></i>추가할 메뉴(P1~P8)</span>
+    </div>
+
+    <div class="steps">
+      <div class="st r"><b>S0 · 처음 설치하고 열기</b><p>언어를 고르는 곳이 없고 한국어로만 시작함</p><em>해결 P1 언어 선택</em></div>
+      <div class="st r"><b>S1 · [오늘] 화면 열림 <small>(흐름도 ①)</small></b><p>상황 칩과 비 예보 카드 글자를 못 읽음. 날씨 아이콘만 통함</p><em>해결 P1 · P2</em></div>
+      <div class="st r"><b>S2 · 무엇부터 볼까? 고르기</b><p>"어제 일정부터"와 "실내 장소 보기"를 구분하는 글자가 한국어뿐</p><em>해결 P2 언어 전환 버튼</em></div>
+      <div class="st a"><b>S3 · [내 일정] 점검 <small>(②)</small></b><p>담아 둔 장소 이름이 한글뿐. 비·혼잡 경고 아이콘은 통함</p><em>해결 P3 이름 병기</em></div>
+      <div class="st a"><b>S4 · 실내 장소 5곳 <small>(③)</small></b><p>이름·설명이 한국어. 혼잡도 색 비교는 그대로 가능</p><em>해결 P3 이름 병기</em></div>
+      <div class="st r"><b>S5 · 장소 상세 <small>(④)</small></b><p>후기와 신고 안내가 한국어. 위치·거리 정보가 부정확하다는 응답 4/6</p><em>해결 P4 번역 보기 · P5 한글 주소</em></div>
+      <div class="st g"><b>S6 · 일정에 담기 <small>(⑤)</small></b><p>시간을 숫자로 고르는 화면이라 그대로 통과</p><em>추가 필요 없음</em></div>
+      <div class="st a"><b>S7 · 동선 자동 정렬 <small>(⑥)</small></b><p>정류장과 버스 번호 안내가 한글뿐. 실시간 버스 정보를 원함 3/6</p><em>해결 P6 이동 방법 카드</em></div>
+      <div class="st r"><b>S8 · 일정 확정 뒤 이동 <small>(흐름도 밖)</small></b><p>택시 잡기가 어려움 4/6, 버스 이용 4/6. 목적지를 한국어로 말해야 함</p><em>해결 P5 · P6 · P7</em></div>
+      <div class="st g"><b>S9 · 오늘 일정 확정</b><p>확정과 알림 켜기 동작 자체는 통과. 단, 알림 문구가 한국어면 읽지 못함</p><em>해결 P8 알림 언어</em></div>
+    </div>
+
+    <h3 class="subh">추가할 메뉴 8개 — 어디에 붙이나</h3>
+    <div class="tabbar fcols">
+      <section class="col">
+        <div class="tab"><b>처음 · 모든 화면</b><span>앱 첫 실행과 화면 위쪽</span></div>
+        <div class="cards">
+          <div class="card add"><span class="t"><span class="tag">P1</span>첫 실행: 언어 선택</span><span class="d">한국어 / English / 中文 중 고르고 시작 (이후에는 묻지 않음)</span></div>
+          <div class="card add"><span class="t"><span class="tag">P2</span>언어 전환 버튼</span><span class="d">모든 화면 오른쪽 위에 "한 / EN / 中"을 항상 표시</span></div>
+        </div>
+      </section>
+      <section class="col">
+        <div class="tab"><b>탐색</b><span>장소 찾기 · 장소 상세</span></div>
+        <div class="cards">
+          <div class="card add"><span class="t"><span class="tag">P3</span>장소 이름 병기</span><span class="d">번역 이름 + 한글 원문을 함께 표시</span></div>
+          <div class="card add"><span class="t"><span class="tag">P4</span>후기 번역해서 보기</span><span class="d">한국어 후기·설명을 번역하고, 원문 보기로 되돌릴 수 있음</span></div>
+          <div class="card add"><span class="t"><span class="tag">P5</span>한글 주소 보여주기</span><span class="d">택시 기사님께 보여 주는 큰 글씨 주소 + 복사 버튼</span></div>
+        </div>
+      </section>
+      <section class="col">
+        <div class="tab"><b>내 일정</b><span>이동 구간</span></div>
+        <div class="cards">
+          <div class="card add"><span class="t"><span class="tag">P6</span>이동 방법 카드</span><span class="d">버스 번호·정류장을 영문/중문으로, 실시간 도착 시간 포함 (#3을 외국인에게는 꼭 필요로)</span></div>
+          <div class="card add"><span class="t"><span class="tag">P7</span>택시 타는 곳 안내</span><span class="d">승차 지점과 외국인이 쓸 수 있는 호출 방법 (#4를 외국인에게는 꼭 필요로)</span></div>
+          <div class="card plain"><span class="t">P5 한글 주소 보여주기</span><span class="d">이동 구간에서도 바로 열기</span></div>
+        </div>
+      </section>
+      <section class="col">
+        <div class="tab"><b>더보기</b><span>설정</span></div>
+        <div class="cards">
+          <div class="card add"><span class="t"><span class="tag">P8</span>언어 · 알림 언어 설정</span><span class="d">앱 언어와 알림 언어를 따로 바꿈</span></div>
+          <div class="card plain"><span class="t">내 신고 내역 · 알림 설정</span><span class="d">기존 메뉴 (번역만 적용)</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="why">
+      <h2>정리</h2>
+      <p><b>가장 큰 벽은 언어입니다.</b> 10단계 중 5곳이 완전히 막히는데, 그중 S0·S1·S2·S5는 글자를 못 읽어서이고 S8은 택시를 못 잡아서입니다. 반면 혼잡도 색, 경고 아이콘, 시간 숫자는 언어와 상관없이 통했습니다. 이 앱의 '그림으로 보여 주는' 부분이 외국인에게도 강점입니다.</p>
+      <p><b>P1·P2·P3·P4·P5는 지도와 일정 기능을 쓰기 전에 필요한 최소 묶음입니다.</b> 기능목록에서 #9(중국어·영어 안내)는 '나중에'였는데, 외국인을 대상으로 한다면 이 최소 묶음은 첫 버전으로 올려야 합니다. P6·P7은 #3, #4와 같은 기능이라 새로 만드는 것이 아니라 외국인에게 우선순위를 올리는 것입니다. 목록 문서는 아직 고치지 않았습니다.</p>
+      <p style="font-size:12.5px;color:var(--muted)">근거는 외국인 6명뿐인 가상 응답이고, 막힘 판단은 응답과 페르소나를 흐름도에 대어 본 제 추정입니다. 번역 정확도, 택시 호출 연동, 지원 언어(중국어·영어 외) 범위는 확인되지 않았습니다.</p>
+    </section>
+  </section>
+
+  <footer>근거: docs/기능목록.md · docs/페르소나.md (가상 응답에 근거한 구성안입니다. 화면 설계는 제가 추천한 것으로 사용자 테스트를 거치지 않았습니다.)<br>'나중에' 기능 중 #10 오름·올레길 코스는 이 구조도에 그리지 않았습니다. #9 다국어는 맨 아래 외국인 여행자 부분에서 메뉴(P1~P8)로 다뤘습니다.</footer>
 </main>
 </body>
 </html>
