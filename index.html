@@ -101,6 +101,21 @@
   .slot.on { border:2px solid var(--sea); background:var(--sea); color:#fff; font-weight:bold; }
   .slot.busy { border:2px solid #e7e1d1; background:#e7e1d1; color:#9a9588; cursor:default; }
   .opt { display:block; width:100%; text-align:left; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#fff; margin-top:8px; font-size:14.5px; }
+  /* v4: 카드 정보 위계 + 제주 느낌 */
+  .ocard .nm { font-size:19px; line-height:1.25; }
+  .ocard .ans { margin:5px 0 0; font-size:15px; font-weight:bold; }
+  .cl0 { color:var(--grass); } .cl1 { color:var(--basalt); } .cl2 { color:var(--crowd); }
+  .ocard .walk { margin-top:6px; font-size:14px; color:var(--basalt); }
+  .ocard .fine { margin-top:2px; font-size:13px; color:var(--muted); }
+  .card.lv0 { border-left:6px solid var(--grass); }
+  .card.lv1 { border-left:6px solid #c9c3b3; }
+  .card.lv2 { border-left:6px solid var(--crowd); }
+  .head { position:relative; min-height:64px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56'%3E%3Ccircle cx='128' cy='14' r='9' fill='%23f28c1b' fill-opacity='.45'/%3E%3Cpath d='M0 56V40Q22 12 44 34Q62 18 84 36Q106 8 134 38Q148 28 160 40V56Z' fill='%230b6e83' fill-opacity='.2'/%3E%3Cpath d='M30 56V46Q52 30 76 46Q96 34 120 48V56Z' fill='%232b2f33' fill-opacity='.14'/%3E%3C/svg%3E") right bottom/150px 52px no-repeat; }
+  .tabs { background-color:var(--basalt); background-image:radial-gradient(rgba(255,255,255,.07) 1.2px, transparent 1.6px), radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.4px); background-size:14px 14px, 23px 23px; background-position:0 0, 7px 9px; }
+  .secT::before { content:""; display:inline-block; width:18px; height:10px; margin-right:7px; vertical-align:-1px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3Cpath d='M0 10Q4 0 9 6Q13 1 18 10Z' fill='%235c8a4d'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .card.rain { background-image:radial-gradient(rgba(255,255,255,.08) 1.3px, transparent 1.7px); background-size:15px 15px; }
   /* v3: 대비·터치 크기·글자 크기 */
   :root { --muted:#5a5e61; --grass:#3f6b33; --crowd:#a8321f; }
   .btn { min-height:44px; }
@@ -341,11 +356,12 @@ function vToday() {
 function oCard(o, withAdd = true) {
   const l = lvl(crowd(o.id, 10)); const pi = S.plan.find(i => i.id === o.id); const has = !!pi;
   const hasLabel = has ? (rained(pi) ? '담음 · 비에 걸려요' : '담음') : '담기';
-  return `<div class="card ocard" data-a="open" data-id="${o.id}" role="button" tabindex="0">
-    <div class="top"><b>${o.name}</b><span class="badge b${l}">${LV[l]}</span></div>
-    <p>${o.place}</p>
-    <div class="meta"><span>${o.walk.label}</span><span>해발 ${o.elevation_m}m</span></div>
-    <p style="margin-top:6px">${crowdLine(o.id, 10)}</p>
+  // 위계: 이름·혼잡도(답) → 걷는 시간 → 주소·높이(참고)
+  return `<div class="card ocard lv${l}" data-a="open" data-id="${o.id}" role="button" tabindex="0">
+    <div class="top"><b class="nm">${o.name}</b><span class="badge b${l}">${LV[l]}</span></div>
+    <p class="ans cl${l}">${crowdLine(o.id, 10)}</p>
+    <div class="walk">${o.walk.label}</div>
+    <div class="fine">${o.place} · 해발 ${o.elevation_m}m</div>
     ${withAdd ? `<div class="act"><button class="btn small ${has ? 'dis' : 'primary'}" data-a="${has ? 'noop' : 'add'}" data-id="${o.id}">${hasLabel}</button>
     <span class="tag ex">확인 3일 전</span></div>` : ''}
   </div>`;
@@ -416,7 +432,7 @@ function vPlan() {
   p.forEach((it, i) => {
     const o = byId(it.id); const r = rained(it); const l = lvl(crowd(o.id, Math.floor(it.t / 60)));
     if (i) cards += `<div class="leg">이동 ${dur(driveMin(p[i-1].id, it.id))}</div>`;
-    cards += `<div class="card stop"><div class="time">${hh(it.t)} – ${hh(endOf(it))}</div>
+    cards += `<div class="card stop lv${l}"><div class="time">${hh(it.t)} – ${hh(endOf(it))}</div>
       <h3><span data-a="open" data-id="${o.id}" style="cursor:pointer">${o.name}</span><span class="badge b${l}">${LV[l]}</span></h3>
       <p>${o.walk.label}</p>
       ${r ? '<div class="warn">오후 2시부터 비가 와요.</div>' : ''}
