@@ -323,26 +323,26 @@ function vToday() {
   const rainN = S.plan.filter(rained).length;
   const p = sorted();
   const calm = [...O].sort((a, b) => crowd(a.id, 10) - crowd(b.id, 10)).slice(0, 3);
-  let top = '';
-  if (S.situ === 'before') {
-    top = `<div class="card rain">
+  const rainCard = `<div class="card rain">
       <svg class="g gy" viewBox="0 -8 100 108" aria-hidden="true"><use href="#g-rain"/></svg>
       <h3>오후 2시부터 비가 와요</h3>
       <p>${rainN ? `어제 담은 일정 중 야외 ${rainN}곳이 걸려요.` : '담아 둔 일정은 비를 피할 수 있어요.'}</p>
       <div class="row"><button class="btn small white" data-a="rainList">비 오기 전에 다녀올 오름 보기</button>
       <button class="btn small white" data-a="go" data-to="plan" style="background:rgba(255,255,255,.22);color:#fff;border:1.5px solid rgba(255,255,255,.7)">어제 일정 점검</button></div>
     </div>`;
-  } else if (S.situ === 'moving') {
+  let top = '';
+  if (S.situ === 'moving') {
     const n = p[0];
     top = n ? `<div class="card sit"><h3>다음 장소, ${byId(n.id).name}</h3><p>${hh(n.t)} · ${crowdLine(n.id, Math.floor(n.t/60))}</p>
       <div class="meta"><span>도착까지 약 ${driveMin(p[0].id, (p[1]||p[0]).id) || 15}분 (예시)</span></div>
       <div class="act" style="margin-top:10px"><button class="btn small primary" data-a="open" data-id="${n.id}">장소 보기</button></div></div>`
       : `<div class="card sit"><h3>이동할 장소가 없어요</h3><p>[탐색]에서 먼저 담아 보세요.</p></div>`;
-  } else {
+  } else if (S.situ === 'arrived') {
     const n = p[0] || { id: 4, t: 600 };
     top = `<div class="card sit"><h3>${byId(n.id).name}에 도착했어요</h3><p>${crowdLine(n.id, 10)}</p>
       <div class="meta"><span>${byId(n.id).walk.label}</span><span><button class="link" data-a="open" data-id="${n.id}">자세히 보기</button></span></div></div>`;
   }
+  top = rainCard + top;
   return `<div class="head"><div><h1>오늘, 제주</h1><div class="sub">둘째 날 · 아침 8:10</div></div></div>
     <div class="chips">${[['before','출발 전'],['moving','이동 중'],['arrived','도착 후']].map(([k, t]) => `<button class="chip ${S.situ===k?'on':''}" data-a="situ" data-v="${k}">${t}</button>`).join('')}</div>
     ${top}
