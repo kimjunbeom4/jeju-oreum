@@ -476,13 +476,17 @@ function sheetAdd() {
   const h = t => Math.floor(t / 60);
   if (sh.t == null) {   // 기본값: 비에 안 걸리고, 덜 붐비고, 이른 시간
     const f = slots.filter(s => !s.busy).sort((a, b) => (a.rain - b.rain) || (lvl(crowd(o.id, h(a.t))) - lvl(crowd(o.id, h(b.t)))) || (a.t - b.t))[0];
-    sh.t = f ? f.t : null;
+    sh.t = f ? f.t : null; sh.rec = sh.t;
   }
   const end = sh.t != null ? sh.t + o.walk.block : null;
   const rainy = end != null && end > RAIN;
   const l = sh.t != null ? lvl(crowd(o.id, h(sh.t))) : 0;
   const others = S.plan.filter(it => it.id !== S.replace);
-  const msg = rainy ? '오후 2시부터 비가 와요. 2시 전에 끝나는 시간이 좋아요.' : crowdLine(o.id, h(sh.t));
+  const recOk = sh.rec != null && sh.rec !== sh.t;   // 추천 시간이 따로 있고 지금 고른 시간과 다를 때
+  const msg = (rainy
+    ? `오후 2시부터 비가 와요. ${sh.rec != null && sh.rec + o.walk.block <= RAIN ? hh(sh.rec) + '에 가면 비 전에 끝나요.' : '2시 전에 끝나는 시간이 좋아요.'}`
+    : `${hh(sh.t)}에 가면 돼요. ${crowdLine(o.id, h(sh.t))}${end <= RAIN ? ' 2시 비 전에 끝나요.' : ''}`)
+    + (recOk ? ` <button class="link" data-a="slot" data-t="${sh.rec}">추천 시간으로 고르기</button>` : '');
   return `<div class="scrim" data-a="closeSheet"><div class="sheet" data-a="stay">
     <h2>오늘 몇 시에 넣을까요?</h2><div class="sub">${o.name} · ${o.walk.label}${S.replace ? ` · ${byId(S.replace).name} 대신` : ''}</div>
     <div class="slots">${slots.map(s => `<button class="slot ${s.busy ? 'busy' : ''} ${s.rain ? 'rain' : ''} ${s.t === sh.t ? 'on' : ''}" data-a="${s.busy ? 'noop' : 'slot'}" data-t="${s.t}"><small>${s.t < 720 ? '오전' : '오후'}${s.rain ? ' · 비' : ''}</small>${hh(s.t).split(' ')[1]}</button>`).join('')}</div>

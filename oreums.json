@@ -13,6 +13,9 @@
       "best_seasons": ["봄", "일출은 사계절 모두"],
       "best_season_note": "봄에 유채꽃 노랗게 피면 기가 막히주. 해 뜨는 건 사계절 다 좋고.",
       "story": "이 할망이 바늘귀에 실 꿸 때, 이 봉우리를 등잔 받침으로 썼다 안 햄시냐.",
+      "rainy_day": "확인 필요",
+      "rest_spot": { "status": "확인 필요", "note": null, "source": null, "checked_at": null },
+      "sunset": { "status": "확인 필요", "note": null, "photo_spot": null, "source": null, "checked_at": null },
       "visit_tip": null
     },
     {
@@ -25,6 +28,9 @@
       "best_seasons": ["가을", "이른 봄"],
       "best_season_note": "가을엔 억새가 출렁이고, 이른 봄엔 정월대보름 들불축제가 열리주.",
       "story": "저녁 하늘에 외로이 뜬 샛별 닮았다 해서 새별이라 불렀다고들 허여.",
+      "rainy_day": "확인 필요",
+      "rest_spot": { "status": "확인 필요", "note": null, "source": null, "checked_at": null },
+      "sunset": { "status": "확인 필요", "note": null, "photo_spot": null, "source": null, "checked_at": null },
       "visit_tip": null
     },
     {
@@ -37,6 +43,9 @@
       "best_seasons": ["가을"],
       "best_season_note": "가을 억새와 능선이 제일 곱주.",
       "story": "분화구가 달처럼 동글동글 곱다 해서 '달랑쉬'라 허던 게 다랑쉬가 되었다 햄주.",
+      "rainy_day": "확인 필요",
+      "rest_spot": { "status": "확인 필요", "note": null, "source": null, "checked_at": null },
+      "sunset": { "status": "확인 필요", "note": null, "photo_spot": null, "source": null, "checked_at": null },
       "visit_tip": null
     },
     {
@@ -49,6 +58,9 @@
       "best_seasons": ["가을", "봄", "초여름"],
       "best_season_note": "가을엔 억새, 봄부터 초여름까지는 푸른 능선이 좋주.",
       "story": "용이 누워 있는 모습을 닮았다 해서 용눈이라 불렀다 허여.",
+      "rainy_day": "가능",
+      "rest_spot": { "status": "확인 필요", "note": null, "source": null, "checked_at": null },
+      "sunset": { "status": "확인 필요", "note": null, "photo_spot": null, "source": null, "checked_at": null },
       "visit_tip": "능선이 완만해서 가볍게 걷기 좋주만, 바람이 세니 겉옷 챙기라. 풀이 상허지 않게 정해진 길로만 걷고, 쓰레기는 도로 가져가야 허여."
     },
     {
@@ -61,6 +73,9 @@
       "best_seasons": ["가을"],
       "best_season_note": "가을 억새가 일품이라.",
       "story": "'땅의 할아버지'란 말에서 이름이 나왔다는 얘기가 전해져 오주.",
+      "rainy_day": "확인 필요",
+      "rest_spot": { "status": "확인 필요", "note": null, "source": null, "checked_at": null },
+      "sunset": { "status": "확인 필요", "note": null, "photo_spot": null, "source": null, "checked_at": null },
       "visit_tip": null
     },
     {
@@ -73,6 +88,9 @@
       "best_seasons": ["가을", "사계절"],
       "best_season_note": "가을 억새가 좋고, 사계절 내내 가볍게 걷기 좋주.",
       "story": "모양이 어른이 앉아 계신 모습 닮았다 해서 '아부'라 불렀다는 얘기가 이서.",
+      "rainy_day": "가능",
+      "rest_spot": { "status": "확인 필요", "note": null, "source": null, "checked_at": null },
+      "sunset": { "status": "확인 필요", "note": null, "photo_spot": null, "source": null, "checked_at": null },
       "visit_tip": null
     }
   ]
